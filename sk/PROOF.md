@@ -264,6 +264,8 @@ Všetky miery $t\pi+(1-t)\pi'$ pre $0\le t\le1$ reprezentujú $\bar\mu$. Sú nav
 
 Obe citované práce používajú rôzne parametre pre tie isté typy riešení. Využili sme iba disjunktnosť a polohu nosičov. Lemy 2 a 3 vylučujú jednoznačnosť a argument z § 5 dáva aspoň kontinuum reprezentácií. $\square$
 
+**Formálny dôkaz dôsledku.** [Vety `hamburger` a `stieltjes`](LognormalSimplex.lean) dokazujú uvedené tvrdenie vrátane existencie a počtu reprezentácií. [Dôkaz v Leane](VERIFICATION.md#section6) oddeľuje príspevky troch mier pomocou polynomiálnej aproximácie. Potrebnú existenciu reprezentujúcej pravdepodobnosti dokazuje priamo a nepoužíva Nevanlinnovu parametrizáciu.
+
 ---
 
 V [prehľade overenia](VERIFICATION.md) je pri každom výsledku uvedené, ktorú časť kontroluje Lean. [Literatúra a autorské podiely](REFERENCES.md) odlišujú klasické vstupy od argumentu tejto práce.

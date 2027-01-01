@@ -6,7 +6,7 @@ authors:
   - name: "WolfinoQ"
 url: "https://github.com/WolfinoQ/lognormal-simplex"
 message: "Ak túto prácu použijete, citujte, prosím, WolfinoQ/lognormal-simplex."
-abstract: "Pre každé c > 1 množina pravdepodobnostných mier na nezápornej polpriamke s momentmi c^(n²/2) pre všetky celé n ≥ 0 nie je Choquetov simplex. Balík obsahuje matematický dôkaz a jeho formalizáciu pre lognormálne momenty v Lean 4."
+abstract: "Pre každé c > 1 pravdepodobnostné miery na nezápornej polpriamke s momentmi c^(n²/2) pre všetky celé n ≥ 0 netvoria Choquetov simplex. Všeobecne je neprázdna množina riešení normalizovanej Hamburgerovej alebo Stieltjesovej momentovej úlohy Choquetovým simplexom práve vtedy, keď je jednoprvková. V opačnom prípade má niektoré riešenie aspoň kontinuum reprezentácií na krajných bodoch. Balík obsahuje písomné dôkazy aj formalizáciu týchto záverov v Lean 4."
 keywords:
   - "momentový problém"
   - "lognormálne rozdelenie"

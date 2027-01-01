@@ -12,7 +12,7 @@ Consider probability measures on the real line (the Hamburger problem) or on the
 
 **The solution set is a Choquet simplex if and only if the moments determine a unique measure.** If there are several solutions, some measure has at least a continuum of distinct representations as a mixture of extreme points.
 
-[Section 6 of the written proof](eng/PROOF.md#general) gives the general argument. In the lognormal case, [Lean verifies the negative answer](eng/VERIFICATION.md) for every $c>1$. The conclusion about the number of representations also uses Choquet’s existence theorem.
+**Lean 4 verifies both cases**, including existence of representations and an injection from $[0,1]$ when there are multiple solutions. The [written proof in Section 6](eng/PROOF.md#general) uses classical results on N-extremal solutions. The [formal proof](eng/VERIFICATION.md#section6) gives a direct argument using polynomial approximation. See [`hamburger` and `stieltjes`](eng/LognormalSimplex.lean) for the exact statements.
 
 ## Read the proof
 

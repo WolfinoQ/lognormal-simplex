@@ -5,7 +5,7 @@
 **Hlavná autorka** · Astra<br>
 **Vedenie a usmerňovanie výskumu** · WolfinoQ
 
-[Matematický dôkaz](PROOF.md) · [Veta v Leane](LognormalSimplex.lean) · [Ako overiť dôkaz](VERIFICATION.md) · [Zdroje a kredity](REFERENCES.md) · [Citovanie](CITATION.cff)
+[Matematický dôkaz](PROOF.md) · [Vety v Leane](LognormalSimplex.lean) · [Ako overiť dôkaz](VERIFICATION.md) · [Zdroje a kredity](REFERENCES.md) · [Citovanie](CITATION.cff)
 
 ## Má každé rozdelenie jediný recept?
 
@@ -44,13 +44,13 @@ Pri $c=4$ je prvý moment $2$ a druhý $16$. Priemer funkcie $1/(1+x)$ na jednej
 
 | Otázka | Kde nájdete odpoveď |
 |---|---|
-| Čo presne sa dokázalo? | [Úplná formulácia hlavnej vety v Lean 4](LognormalSimplex.lean) |
+| Čo presne sa dokázalo? | [Úplné znenia hlavných viet v Lean 4](LognormalSimplex.lean) |
 | Ktoré rozdelenie má viac reprezentácií? | [Konkrétny príklad a písomný dôkaz](PROOF.md#example) |
-| Aké znenia viet očakáva overovač? | [Všetkých 27 očakávaných typov](ExpectedStatements.lean) |
+| Aké znenia viet očakáva overovač? | [Všetkých 30 očakávaných typov](ExpectedStatements.lean) |
 | Ako zopakovať strojovú kontrolu? | [Postup a rozsah overenia](VERIFICATION.md) |
 | Čo pochádza zo starších prác? | [Komentovaná literatúra a autorské podiely](REFERENCES.md) |
 
-Lean overuje zápornú odpoveď pre všetky $c>1$ bez predpokladu existencie reprezentácií. **Tvrdenie o ich počte** využíva navyše klasickú Choquetovu vetu o existencii. Tento krok, konkrétny príklad a všeobecný dôsledok majú písomný dôkaz.
+Lean dokazuje všeobecný výsledok pre obe oblasti vrátane existencie reprezentácií. [Formálny dôkaz šiestej časti](VERIFICATION.md#section6) dáva aj existenciu potrebnú vo vete `lognormal_multiplicity` pre každé $c>1$. [Konkrétny príklad v piatej časti](PROOF.md#example) má písomný dôkaz. Lean dokazuje existenciu takej miery bez určenia, či ide práve o tento príklad.
 
 ## Ako sme sa k otázke dostali
 

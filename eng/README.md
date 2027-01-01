@@ -5,7 +5,7 @@
 **Lead author** · Astra<br>
 **Research direction and guidance** · WolfinoQ
 
-[Mathematical proof](PROOF.md) · [Lean theorem](LognormalSimplex.lean) · [How to verify the proof](VERIFICATION.md) · [References and credits](REFERENCES.md) · [Citation](CITATION.cff)
+[Mathematical proof](PROOF.md) · [Lean theorems](LognormalSimplex.lean) · [How to verify the proof](VERIFICATION.md) · [References and credits](REFERENCES.md) · [Citation](CITATION.cff)
 
 ## Does every distribution have a unique recipe?
 
@@ -44,13 +44,13 @@ For $c=4$, the first moment is $2$ and the second is $16$. The average of $1/(1+
 
 | Question | Where to look |
 |---|---|
-| What exactly has been proved? | [Full statement of the main theorem in Lean 4](LognormalSimplex.lean) |
+| What exactly has been proved? | [Full statements of the main results in Lean 4](LognormalSimplex.lean) |
 | Which distribution has more than one representation? | [A specific example and its proof](PROOF.md#example) |
-| Which theorem statements does the verifier expect? | [All 27 expected types](ExpectedStatements.lean) |
+| Which theorem statements does the verifier expect? | [All 30 expected types](ExpectedStatements.lean) |
 | How can I repeat the machine verification? | [Instructions and scope](VERIFICATION.md) |
 | Which results come from earlier work? | [Annotated references and contributions](REFERENCES.md) |
 
-Lean verifies the negative answer for all $c>1$ without assuming that representations exist. **The claim about their number** also uses Choquet's classical existence theorem. The written proof covers this step, the specific example and the general corollary.
+Lean proves the general result for both domains, including the existence of representations. The [formal argument for Section 6](VERIFICATION.md#section6) also yields the existence result used in `lognormal_multiplicity` for every $c>1$. The [specific example in Section 5](PROOF.md#example) has a written proof. Lean proves that such a measure exists without identifying it with that example.
 
 ## Where the question came from
 

@@ -28,6 +28,24 @@ private def projectModules : Array Name := #[
     `LognormalSimplex.Dominance,
     `LognormalSimplex.Barycentre,
     `LognormalSimplex.Continuum,
+    `LognormalSimplex.Positive,
+    `LognormalSimplex.MomentSpace,
+    `LognormalSimplex.MaximalLaw,
+    `LognormalSimplex.Mixing,
+    `LognormalSimplex.MomentRefinement,
+    `LognormalSimplex.Quadratic,
+    `LognormalSimplex.Resolvent,
+    `LognormalSimplex.Evaluation,
+    `LognormalSimplex.Extension,
+    `LognormalSimplex.Saturation,
+    `LognormalSimplex.InverseLaws,
+    `LognormalSimplex.Approximation,
+    `LognormalSimplex.Separation,
+    `LognormalSimplex.Perturbation,
+    `LognormalSimplex.Rational,
+    `LognormalSimplex.General,
+    `LognormalSimplex.HalfLine,
+    `LognormalSimplex.Geometry,
     `LognormalSimplex]
 
 /-- Diagnostika prekladača môže obsahovať úplné cesty. Vypisujeme len vlastné hlásenia. -/
@@ -91,6 +109,9 @@ private def compileProject (dir : System.FilePath) : IO Unit := do
 
 private def theoremNames : Array Name := #[
     `LognormalSimplex.nieJeSimplex,
+    `LognormalSimplex.hamburger,
+    `LognormalSimplex.stieltjes,
+    `LognormalSimplex.lognormal_multiplicity,
     `LognormalSimplex.Refinement.Tests.obstruction,
     `LognormalSimplex.Refinement.Family.no_refines,
     `LognormalSimplex.Refinement.ZSum.iff_tsum,
@@ -165,17 +186,25 @@ private def verifyProject (dir : System.FilePath) : IO Unit := do
   (← IO.getStdout).flush
   let base ← importModules #[
     {module := `Mathlib.Algebra.Order.Interval.Finset.SuccPred},
+    {module := `Mathlib.Algebra.Polynomial.Eval.SMul},
+    {module := `Mathlib.Analysis.Complex.Polynomial.Basic},
+    {module := `Mathlib.Analysis.Convex.Cone.Extension},
     {module := `Mathlib.Analysis.SpecialFunctions.Pow.Real},
     {module := `Mathlib.Data.Int.Interval},
     {module := `Mathlib.Data.Int.SuccPred},
     {module := `Mathlib.Data.Real.Archimedean},
     {module := `Mathlib.MeasureTheory.Constructions.BorelSpace.Order},
     {module := `Mathlib.MeasureTheory.Integral.Bochner.Basic},
+    {module := `Mathlib.MeasureTheory.Integral.DominatedConvergence},
     {module := `Mathlib.MeasureTheory.Integral.Lebesgue.Countable},
+    {module := `Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real},
     {module := `Mathlib.MeasureTheory.Measure.Dirac},
+    {module := `Mathlib.MeasureTheory.Measure.FiniteMeasureExt},
+    {module := `Mathlib.MeasureTheory.Measure.LevyProkhorovMetric},
     {module := `Mathlib.MeasureTheory.Measure.Portmanteau},
     {module := `Mathlib.MeasureTheory.Measure.ProbabilityMeasure},
     {module := `Mathlib.MeasureTheory.Measure.Sub},
+    {module := `Mathlib.Topology.Algebra.Polynomial},
     {module := `Mathlib.Topology.Instances.ENNReal.Lemmas}] {}
   let built ← importModules #[{module := `ExpectedStatements}] {}
   let extra := built.header.moduleNames.filter fun n => (base.getModuleIdx? n).isNone

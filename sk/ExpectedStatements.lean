@@ -2,7 +2,7 @@ import LognormalSimplex
 
 /-!
 Očakávané znenia viet pre program `Verify.lean`. Každá definícia typu `Prop` má rovnaké
-krátke meno ako príslušná veta. Prvých päť záverov zapisujeme len pomocou pojmov
+krátke meno ako príslušná veta. Prvých osem záverov zapisujeme len pomocou pojmov
 z Mathlib a miestnych definícií. V ďalších 22 tvrdeniach používame aj definície projektu.
 -/
 
@@ -66,6 +66,46 @@ def AGK_continuum : Prop :=
     (∀ p ∈ solutions b, ∃ w : ProbabilityMeasure (extremes b), represents (fun t => t.val) p w) →
     ∃ p ∈ solutions b, ∃ g : Set.Icc (0 : ℝ) 1 → ProbabilityMeasure (extremes b),
       Function.Injective g ∧ ∀ s, represents (fun t => t.val) p (g s)
+
+abbrev realSolutions (s : ℕ → ℝ) :=
+  {p : ProbabilityMeasure ℝ | ∀ k : ℕ,
+    Integrable (fun x : ℝ => x ^ k) (p : Measure ℝ) ∧ (∫ x, x ^ k ∂(p : Measure ℝ)) = s k}
+
+abbrev positiveSolutions (s : ℕ → ℝ) :=
+  {p : ProbabilityMeasure ℝ≥0 | ∀ k : ℕ,
+    Integrable (fun x : ℝ≥0 => (x : ℝ) ^ k) (p : Measure ℝ≥0) ∧
+    (∫ x, (x : ℝ) ^ k ∂(p : Measure ℝ≥0)) = s k}
+
+def sectionSix {X : Type} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    (K : Set (ProbabilityMeasure X)) : Prop :=
+  let A := {p : ProbabilityMeasure X // p ∈ K ∧
+    ∀ x ∈ K, ∀ y ∈ K, ∀ l r : ℝ≥0∞, 0 < l → 0 < r → l + r = 1 →
+      l • (x : Measure X) + r • (y : Measure X) = (p : Measure X) → x = y}
+  letI : MeasurableSpace A := borel A
+  let representsPoint := fun (x : ProbabilityMeasure X) (w : ProbabilityMeasure A) =>
+    ∀ U : Set X, MeasurableSet U →
+      (∫⁻ y, (y.val : Measure X) U ∂(w : Measure A)) = (x : Measure X) U
+  let j := fun (x : K) (f : X →ᵇ ℝ) => ∫ y, f y ∂(x.val : Measure X)
+  K.Nonempty →
+    IsCompact K ∧ TopologicalSpace.MetrizableSpace K ∧
+    Topology.IsEmbedding j ∧ Convex ℝ (Set.range j) ∧
+    (∀ x w, representsPoint x w ↔ ∀ f : X →ᵇ ℝ,
+      (∫ u, ∫ y, f y ∂(u.val : Measure X) ∂(w : Measure A)) = ∫ y, f y ∂(x : Measure X)) ∧
+    (∀ x ∈ K, ∃ w, representsPoint x w) ∧
+    ((∀ x ∈ K, ∃! w, representsPoint x w) ↔ ∃! p, p ∈ K) ∧
+    (¬K.Subsingleton →
+      ∃ x ∈ K, ∃ g : Set.Icc (0 : ℝ) 1 → ProbabilityMeasure A,
+        Function.Injective g ∧ ∀ t, representsPoint x (g t))
+
+def hamburger : Prop := ∀ s : ℕ → ℝ, sectionSix (realSolutions s)
+
+def stieltjes : Prop := ∀ s : ℕ → ℝ, sectionSix (positiveSolutions s)
+
+def lognormal_multiplicity : Prop :=
+  ∀ b : ℝ, 1 < b →
+    letI : MeasurableSpace (extremes b) := borel (extremes b)
+    ∃ p ∈ solutions b, ∃ g : Set.Icc (0 : ℝ) 1 → ProbabilityMeasure (extremes b),
+      Function.Injective g ∧ ∀ t, represents (fun q => q.val) p (g t)
 
 /- Pomocné tvrdenia v označení projektu. -/
 open LognormalSimplex.Refinement LognormalSimplex.Refinement.Three

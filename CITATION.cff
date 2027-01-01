@@ -6,7 +6,7 @@ authors:
   - name: "WolfinoQ"
 url: "https://github.com/WolfinoQ/lognormal-simplex"
 message: "If you use this work, please cite WolfinoQ/lognormal-simplex."
-abstract: "For every c > 1, the set of probability measures on the nonnegative half-line with moments c^(n²/2) for all integers n ≥ 0 is not a Choquet simplex. This package contains a mathematical proof and a Lean 4 formalization of the lognormal case."
+abstract: "For every c > 1, the probability measures on the nonnegative half-line with moments c^(n²/2) for every integer n ≥ 0 do not form a Choquet simplex. More generally, a nonempty solution set for the normalized Hamburger or Stieltjes moment problem is a Choquet simplex exactly when it is a singleton. Otherwise, some solution has at least a continuum of representations on the extreme boundary. The package includes written proofs and a Lean 4 formalization of these conclusions."
 keywords:
   - "moment problem"
   - "lognormal distribution"

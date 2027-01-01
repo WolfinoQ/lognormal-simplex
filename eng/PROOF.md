@@ -264,6 +264,8 @@ All the measures $t\pi+(1-t)\pi'$ for $0\le t\le1$ represent $\bar\mu$. Evaluati
 
 The two cited papers use different parameters for the same types of solutions. We have used only disjointness and the location of their supports. Lemmas 2 and 3 rule out uniqueness, and § 5 yields at least a continuum of representations. $\square$
 
+**Formal proof of the corollary.** [Theorems `hamburger` and `stieltjes`](LognormalSimplex.lean) prove the statement above, including the existence and multiplicity of representations. The [Lean argument](VERIFICATION.md#section6) uses polynomial approximation to separate the contributions of three measures. It proves the required existence of a representing probability directly and does not invoke Nevanlinna parametrization.
+
 ---
 
 The [verification guide](VERIFICATION.md) identifies which parts Lean checks for each result. The [references and credits](REFERENCES.md) distinguish the classical ingredients from the argument developed here.

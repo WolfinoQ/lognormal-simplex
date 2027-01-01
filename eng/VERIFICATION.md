@@ -8,10 +8,10 @@
 
 Download and extract the source ZIP or clone the repository. You need Git even when starting from a ZIP, because Lake fetches the dependencies using Git. Install the Lean version manager [Elan](https://lean-lang.org/install/). With Git, `curl` and `tar` on your path, enter the English directory from the repository root with `cd eng`. Run the following commands in the directory containing `lean-toolchain`. The first run needs internet access and several gigabytes of free disk space. Elan selects the Lean release specified by the project. Python and a virtual environment are unnecessary. Keep the supplied [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json) unchanged.
 
-**1. Prepare the library.** For this version, two Mathlib modules and their dependencies cover all 13 direct imports of the project.
+**1. Prepare the library.** For this version, five Mathlib modules and their dependencies cover all 21 direct imports of the project.
 
 ~~~sh
-lake exe cache get Mathlib.MeasureTheory.Measure.Portmanteau Mathlib.MeasureTheory.Measure.Sub
+lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real Mathlib.MeasureTheory.Measure.FiniteMeasureExt Mathlib.MeasureTheory.Measure.LevyProkhorovMetric Mathlib.MeasureTheory.Measure.Sub
 ~~~
 
 If the matching version of Mathlib is already available in the project, proceed to step 2. The [cache help for this version](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Cache/Main.lean) explains how to select modules. See the [Lean community guide](https://leanprover-community.github.io/install/project.html) for general setup instructions.
@@ -24,20 +24,20 @@ lake env lean --run Verify.lean
 
 [Verify.lean](Verify.lean) checks the selected edition in three steps.
 
-1. **Check the source files.** The verifier expects 18 Lean files in this edition, including the 16 proof modules, [ExpectedStatements.lean](ExpectedStatements.lean) and the verifier itself. It checks the file list recursively before compilation and again before reporting success. Only the top-level `.lake` and `.git` entries are skipped. Missing or extra `.lean` files and symbolic links in the scanned tree cause verification to fail.
+1. **Check the source files.** The verifier expects 36 Lean files in this edition, including the 34 proof modules, [ExpectedStatements.lean](ExpectedStatements.lean) and the verifier itself. It checks the file list recursively before compilation and again before reporting success. Only the top-level `.lake` and `.git` entries are skipped. Missing or extra `.lean` files and symbolic links in the scanned tree cause verification to fail.
 2. **Recheck the proofs.** The verifier compiles the proof modules and the expected statements one at a time with two threads in a fresh temporary directory. It checks where each module was loaded from and submits the declarations to the Lean kernel again using [`Lean.Environment.replay`](https://github.com/leanprover/lean4/blob/v4.24.0/src/Lean/Replay.lean). It rejects new axioms, incomplete proofs and declarations marked `unsafe` or `partial`. Across all these declarations it permits only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
-3. **Compare the statements.** For each of 27 theorems the kernel checks that its type is definitionally equal to the expected proposition. For example, replacing the conclusion of `nieJeSimplex` with `True` fails even if the theorem name and axioms stay the same. The five conclusions in the table below are stated separately using only Mathlib and local definitions in `ExpectedStatements.lean`. The other 22 statements also use definitions from the proof modules.
+3. **Compare the statements.** For each of 30 theorems the kernel checks that its type is definitionally equal to the expected proposition. For example, replacing the conclusion of `nieJeSimplex` with `True` fails even if the theorem name and axioms stay the same. The eight conclusions in the table below are stated separately using only Mathlib and local definitions in `ExpectedStatements.lean`. The other 22 statements also use definitions from the proof modules.
 
 A successful run exits with code zero. After the list of axioms, this version prints
 
 ~~~text
-Checked 27 theorem types against ExpectedStatements.lean.
-The Lean kernel verified all project declarations (16 modules).
-Verified 260 declarations, including 194 theorems and auxiliary lemmas.
+Checked 30 theorem types against ExpectedStatements.lean.
+The Lean kernel verified all project declarations (34 modules).
+Verified 640 declarations, including 497 theorems and auxiliary lemmas.
 Verification passed with no new axioms or incomplete proofs.
 ~~~
 
-The counts refer to the 16 proof modules, including compiler-generated declarations. The expected statements are checked separately. Verification relies on the same Lean kernel, the imported libraries, the verifier and the expected statements. Comparing the formalization with the published question still requires mathematical review. Verification cannot establish historical priority.
+The declaration counts include compiler-generated declarations from all 34 proof modules. The expected statements are checked separately. Verification relies on the same Lean kernel, the imported libraries, the verifier and the expected statements. Comparing the formalization with the published question still requires mathematical review. Verification cannot establish historical priority.
 
 ## What Lean checks
 
@@ -45,17 +45,22 @@ The counts refer to the 16 proof modules, including compiler-generated declarati
 
 * `ℝ≥0` includes zero. The index `n : ℕ` includes the zeroth moment. The condition `Integrable` explicitly requires integrability.
 * In this file, `E` is the type of extreme points, denoted by `ext K` in the written proof. The expression `borel E` uses the Borel structure of the subspace for the weak topology.
-* `¬ ∀ ν ∈ S, ∃! ρ …` negates the requirement that **every** measure have **exactly one** representation. To infer that some measure has two distinct representations, one still needs the existence of at least one representation for every measure.
+* `¬ ∀ ν ∈ S, ∃! ρ …` negates the requirement that **every** measure have **exactly one** representation. The proof of `lognormal_multiplicity` supplies existence for every measure and uses it to obtain a whole interval of representations for one measure.
 
 | Theorem | Content and hypotheses |
 |---|---|
 | [`LognormalSimplex.nieJeSimplex`](LognormalSimplex.lean) | Negative answer for every real $c>1$. Equality of mixtures is tested on all Borel sets. |
+| [`LognormalSimplex.lognormal_multiplicity`](LognormalSimplex.lean) | For every $c>1$, some member of $V_c$ has at least a continuum of distinct representations. The only hypothesis is $c>1$. |
+| [`LognormalSimplex.hamburger`](LognormalSimplex.lean) | Section 6 for probabilities on $\mathbb R$, given any sequence of moments with at least one solution. |
+| [`LognormalSimplex.stieltjes`](LognormalSimplex.lean) | Section 6 for probabilities on $[0,\infty)$ under the same existence hypothesis. Mass at zero is allowed. |
 | [`AGK_family`](LognormalSimplex/WeakBorel.lean) | An arbitrary measurable parameter space and a family in $V_c$ whose evaluations on each Borel set are measurable. |
 | [`AGK_barycentre`](LognormalSimplex/Barycentre.lean) | The same negative answer when tested against bounded continuous real functions. |
 | [`no_common_maximum`](LognormalSimplex/Dominance.lean) | Some pair of measures in the moment cone has no greatest common lower bound in that cone. |
 | [`AGK_continuum`](LognormalSimplex/Continuum.lean) | **If** every measure has a representation, **then** for some measure there is an injection from $[0,1]$ into the set of its representations. |
 
-Both language editions use exactly the same theorem names so that the proofs can be compared directly. The last four names belong to the namespace `LognormalSimplex.Refinement.Three`. The [classical theorem used in § 5](PROOF.md#example) supplies the existence hypothesis in the last row. The written proof covers compactness, the application of Choquet's theorem, a specific measure with multiple representations and the [extension to other moment problems](PROOF.md#general).
+The names agree in both editions. The last four names belong to `LognormalSimplex.Refinement.Three`. The premise of `AGK_continuum` is proved in [`HalfLine.hasReprPos`](LognormalSimplex/HalfLine.lean) and applied in `lognormal_multiplicity`. The [specific equal-weight example in § 5](PROOF.md#example) has a written proof. The Lean conclusion about multiplicity is existential.
+
+In the two statements for § 6, `S.Nonempty` requires at least one solution of the moment problem. Existence of a representing probability on the extreme boundary is **proved for every solution**. The formulas assert that every solution has exactly one such representation if and only if there is exactly one solution. If there are two different solutions, an injective family indexed by $[0,1]$ represents one and the same solution.
 
 ## From the written proof to the code
 
@@ -69,6 +74,60 @@ Both language editions use exactly the same theorem names so that the proofs can
 
 Lemma 3 in the written proof uses normalized measures and a general $z$. Lean works with grid weights before dividing by their sum and takes $z=-1$. Thus the first equation for the coefficients also contains the masses of the individual grids. The theorem `AGK58_eq` identifies the prescribed moment $\sqrt{c^{n^2}}$ with the real power $c^{n^2/2}$.
 
+<a id="section6"></a>
+
+## How Lean proves Section 6
+
+The [written proof](PROOF.md#general) uses three N-extremal solutions. The formal proof reaches the same conclusion by constructing three measures and separating their contributions with a sequence of continuous tests. It requires no parametrization theorem. This is a guide to that argument.
+
+**1. Establish existence.** Let $L$ be the common integral on polynomials. [Positive](LognormalSimplex/Positive.lean) and [MomentSpace](LognormalSimplex/MomentSpace.lean) show that a limit of the integrals of bounded continuous functions can be realized by a probability measure retaining all the prescribed moments. This gives weak compactness. [MaximalLaw](LognormalSimplex/MaximalLaw.lean) chooses a representing law maximal for the order given by integrals of continuous convex tests. The squares of a countable separating family detect nontrivial splits. Maximality forces each set with a fixed positive gain to have measure zero. [Mixing](LognormalSimplex/Mixing.lean) then gives a probability on the extreme boundary. [MomentRefinement](LognormalSimplex/MomentRefinement.lean) proves that uniqueness for every solution would force the common refinement of § 2.
+
+**2. Construct three solutions.** Write $Y=x-t$. For two distinct parameters $b,c$ and their midpoint $m$, construct finite positive measures $`\nu_i`$ on the given domain such that
+
+```math
+\int Y\,d\nu_i=i,\qquad
+\int Y^2p\,d\nu_i=L(p),\qquad i\in\{b,c,m\}.
+```
+
+Here $p$ runs over all real polynomials. On the half-line, [Resolvent](LognormalSimplex/Resolvent.lean) finds $t\le -1$ where two solutions have different integrals of $1/Y$. On the line, [Evaluation](LognormalSimplex/Evaluation.lean) uses separation by complex resolvents and reflection of polynomial roots to bound point evaluations on an interval. Choosing a nonatom there gives a bound of $L(p^2)$ by a constant times $L((Yp)^2)$. [Extension](LognormalSimplex/Extension.lean) uses these estimates to show that both parameters are admissible. [Quadratic](LognormalSimplex/Quadratic.lean) turns positivity on squares, and on $xp^2$ for the half-line, into existence of a measure.
+
+**3. Minimize the masses.** [Saturation](LognormalSimplex/Saturation.lean) chooses the smallest possible mass $`a_i`$ of each $`\nu_i`$. Dividing $p$ by $Y$ shows that, for fixed $i$, the constraints determine the integral of $Yp$. The second identity below gives a probability solution.
+
+```math
+a_i=\sup_p\left(2\int Yp\,d\nu_i-L(p^2)\right),
+\qquad d\mu_i=Y^2\,d\nu_i.
+```
+
+The gap from the supremum equals the integral of $(Yp-1)^2$ against $`\nu_i`$. [InverseLaws](LognormalSimplex/InverseLaws.lean) and [Approximation](LognormalSimplex/Approximation.lean) give near maximizers $`p_n,q_n`$ for $b,c$ whose averages work for $m$. Put $`Q_n=p_n-q_n`$ and $`H_n=YQ_n`$. Then $`L(Q_n)`$ tends to $b-c$, $`L(H_n)`$ tends to zero and $`L(Q_n^2)`$ stays bounded.
+
+**4. Force incompatible limits.** Fix the width before taking any limit. The bound on the second moments of the differences gives a single choice that works for every index.
+
+```math
+a_m+L(Q_n^2)\le R=a_m+4(2+a_b+a_c),\qquad
+\varepsilon=\frac{|b-c|}{2R},\qquad
+w=\frac{Y}{Y^2+\varepsilon^2}.
+```
+
+The estimate $`|\int w\,d\mu_i-i|\le\varepsilon a_i`$ ensures that $w$ has different means under $`\mu_b`$ and $`\mu_c`$. The two linear equations in [Rational](LognormalSimplex/Rational.lean) therefore have a unique solution. They determine two bounded rational functions with the same denominator as $w$. Together with $w$ on the middle solution, they give perturbations whose total integral against every polynomial vanishes. Multiples of the denominator cancel automatically, leaving just the constant and linear terms to match.
+
+Denote these functions by $`w_m=w,w_b,w_c`$. With $K$ bounding all three absolute values, form the two nonnegative measures and compare their sum with the original split.
+
+```math
+u_{\pm}=\sum_{i\in\{m,b,c\}}(K\pm w_i)\mu_i,
+\qquad u_{+}+u_{-}=2K\mu_m+2K(\mu_b+\mu_c).
+```
+
+[Separation](LognormalSimplex/Separation.lean) constructs tests approaching $`H_n`$ in $`L^1(\mu_m)`$ and zero in $`L^1(\mu_b+\mu_c)`$. In a refinement, the part of $`u_+`$ dominated by $`2K\mu_m`$ would have moments proportional to $L$. Testing this part isolates the middle perturbation and forces the integral of $`wH_n`$ against $`\mu_m`$ to tend to zero, as shown in [Perturbation](LognormalSimplex/Perturbation.lean). But [General](LognormalSimplex/General.lean) proves
+
+```math
+\left|L(Q_n)-\int wH_n\,d\mu_m\right|
+\le \varepsilon\left(a_m+L(Q_n^2)\right).
+```
+
+The right side is at most $|b-c|/2$ for every $n$, while the left side tends to $|b-c|>0$. This contradiction gives a solution with two distinct representations. The segment joining them gives an injection from $[0,1]$.
+
+**5. Check the spaces.** [HalfLine](LognormalSimplex/HalfLine.lean) transfers the result from measures on the line concentrated on $[0,\infty)$ to measures on the half-line itself. [Geometry](LognormalSimplex/Geometry.lean) verifies the convex embedding by bounded continuous test integrals and the equivalence of the two definitions of a mixture. The [formal statements](LognormalSimplex.lean) use the characterization of a Choquet simplex by unique representation given in § 1.
+
 ## Troubleshooting and privacy
 
 * If a download fails, check your connection and free disk space, then repeat step 1 in the same directory. Check `lake --version` there to confirm that it uses Lean 4.24.0.
@@ -81,3 +140,5 @@ Lemma 3 in the written proof uses normalized measures and a general $z$. Lean wo
 The project uses [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [this Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). We tested both editions with a fresh Lean installation in an isolated profile. All nine dependency revisions matched the supplied manifests.
 
 To repeat two failure tests, use separate copies of the edition. In one copy, add an empty `Extra.lean` file next to the verifier. In the other, replace the conclusion and proof of `nieJeSimplex` with `True := (And.intro True.intro (AGK_original c hc)).left`, keeping the parameters and expected statement unchanged. Run step 2 in each copy. The first run should stop before compilation. The second should report a type mismatch for `LognormalSimplex.nieJeSimplex`. Both should exit with code 1.
+
+To test the scope of § 6, use a third copy. In `theorem stieltjes` alone, change `S.Nonempty →` to `S.Nonempty → S.Subsingleton →` and `intro S E R J hn` to `intro S E R J hn _`. Leave `ExpectedStatements.lean` unchanged. The proof still compiles, but it no longer covers multiple solutions. The verifier should reject the type of `LognormalSimplex.stieltjes`.
