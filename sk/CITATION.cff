@@ -1,10 +1,11 @@
 cff-version: "1.2.0"
 type: "software"
 license: "MIT"
-title: "Lognormal Simplex — Množina rozdelení s lognormálnymi momentmi nie je Choquetov simplex"
+title: "Lognormal Simplex"
 authors:
-  - name: "Astra"
-message: "Citujte prácu pod menom Astra. Výskum viedol a usmerňoval WolfinoQ. Pri citovaní pôvodnej otázky uveďte aj prácu autorov Arratia, Goldstein a Kochman (2019)."
+  - name: "WolfinoQ"
+url: "https://github.com/WolfinoQ/lognormal-simplex"
+message: "Ak túto prácu použijete, citujte, prosím, WolfinoQ/lognormal-simplex."
 abstract: "Pre každé c > 1 množina pravdepodobnostných mier na nezápornej polpriamke s momentmi c^(n²/2) pre všetky celé n ≥ 0 nie je Choquetov simplex. Balík obsahuje matematický dôkaz a jeho formalizáciu pre lognormálne momenty v Lean 4."
 keywords:
   - "momentový problém"

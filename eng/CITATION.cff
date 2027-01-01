@@ -1,10 +1,11 @@
 cff-version: "1.2.0"
 type: "software"
 license: "MIT"
-title: "Lognormal Simplex — The set of distributions with lognormal moments is not a Choquet simplex"
+title: "Lognormal Simplex"
 authors:
-  - name: "Astra"
-message: "Cite this work under the name Astra. WolfinoQ directed and guided the research. For the original question, also cite Arratia, Goldstein and Kochman (2019)."
+  - name: "WolfinoQ"
+url: "https://github.com/WolfinoQ/lognormal-simplex"
+message: "If you use this work, please cite WolfinoQ/lognormal-simplex."
 abstract: "For every c > 1, the set of probability measures on the nonnegative half-line with moments c^(n²/2) for all integers n ≥ 0 is not a Choquet simplex. This package contains a mathematical proof and a Lean 4 formalization of the lognormal case."
 keywords:
   - "moment problem"

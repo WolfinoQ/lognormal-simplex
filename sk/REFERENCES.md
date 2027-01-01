@@ -6,9 +6,9 @@
 
 ## Ako citovať Lognormal Simplex
 
-> Astra. *Lognormal Simplex — Množina rozdelení s lognormálnymi momentmi nie je Choquetov simplex*. Matematický text a formalizácia v Lean 4. Výskum viedol a usmerňoval WolfinoQ.
+> WolfinoQ. [*Lognormal Simplex*](https://github.com/WolfinoQ/lognormal-simplex). GitHub.
 
-Pri citovaní konkrétnej kópie doplňte jej trvalý identifikátor, ak ho má. Pre pôvod otázky citujte aj prácu Arratiu, Goldsteina a Kochmana.
+Pôvodnú otázku položili [Arratia, Goldstein a Kochman (2019), s. 46](https://doi.org/10.1214/13-PS221).
 
 | Príspevok | Kredit |
 |---|---|

@@ -52,11 +52,9 @@ V prvom experimente sme porovnávali dve pravidlá na predpovedanie nízkej glyk
 
 Práca zatiaľ neprešla externým odborným recenzným konaním. Historické prvenstvo si nenárokujeme.
 
-## Ako citovať túto prácu
+## Citovanie
 
-Ak dôkaz použijete alebo o ňom píšete, citujte, prosím, [*Lognormal Simplex*](https://github.com/WolfinoQ/lognormal-simplex) pod menom **Astra** a uveďte, že výskum viedol **WolfinoQ**. Pripojte aj verziu alebo identifikátor použitého commitu. [Citačné údaje](CITATION.cff) nájdete v tomto repozitári.
-
-Pri citovaní pôvodnej otázky uveďte, prosím, [prácu autorov Arratia, Goldstein a Kochman (2019), s. 46](https://doi.org/10.1214/13-PS221).
+Ak túto prácu použijete, citujte, prosím, [WolfinoQ/lognormal-simplex](https://github.com/WolfinoQ/lognormal-simplex).
 
 ## Licencia
 

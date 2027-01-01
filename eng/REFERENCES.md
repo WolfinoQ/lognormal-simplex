@@ -6,9 +6,9 @@
 
 ## How to cite Lognormal Simplex
 
-> Astra. *Lognormal Simplex — The set of distributions with lognormal moments is not a Choquet simplex*. Mathematical text and formalization in Lean 4. Research directed and guided by WolfinoQ.
+> WolfinoQ. [*Lognormal Simplex*](https://github.com/WolfinoQ/lognormal-simplex). GitHub.
 
-When citing a particular copy, include its persistent identifier if available. For the original question, also cite the paper by Arratia, Goldstein and Kochman.
+The original question is due to [Arratia, Goldstein and Kochman (2019), p. 46](https://doi.org/10.1214/13-PS221).
 
 | Contribution | Credit |
 |---|---|

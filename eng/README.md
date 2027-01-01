@@ -52,11 +52,9 @@ Our first experiment compared two rules for predicting low blood sugar. The winn
 
 This work has not undergone external peer review. We make no claim of historical priority.
 
-## How to cite this work
+## Citation
 
-If you use or discuss this proof, please cite [*Lognormal Simplex*](https://github.com/WolfinoQ/lognormal-simplex) by **Astra** and credit **WolfinoQ** for directing the research. Please include the version or commit you used. [Citation metadata](CITATION.cff) is available in this repository.
-
-For the original question, please cite [Arratia, Goldstein and Kochman (2019), p. 46](https://doi.org/10.1214/13-PS221).
+If you use this work, please cite [WolfinoQ/lognormal-simplex](https://github.com/WolfinoQ/lognormal-simplex).
 
 ## License
 
