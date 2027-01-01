@@ -34,13 +34,19 @@ For $c>1$, let $V_c$ be the set of all probability measures on $[0,\infty)$ sati
 
 For $c=4$, the first moment is $2$ and the second is $16$. The average of $1/(1+x)$ on one grid would have to equal both $1/(2+1)=1/3$ and $2/(16+2)=1/9$. [The proof explains where both conditions come from](PROOF.md#cell) and why they conflict for every $c>1$.
 
+### Beyond lognormal moments
+
+[Section 6 of the written proof](PROOF.md#general) treats the Hamburger problem on the real line and the Stieltjes problem on the nonnegative half-line. We seek probability measures with prescribed moments of every nonnegative integer order. Assume at least one such measure exists.
+
+**The solution set is a Choquet simplex if and only if it contains a single measure.** Otherwise, some solution has at least a continuum of representations as a mixture of extreme points.
+
 ## What can you check?
 
 | Question | Where to look |
 |---|---|
 | What exactly has been proved? | [Full statement of the main theorem in Lean 4](LognormalSimplex.lean) |
 | Which distribution has more than one representation? | [A specific example and its proof](PROOF.md#example) |
-| Does anything similar hold for other moment sequences? | [A general corollary in one variable](PROOF.md#general) |
+| Which theorem statements does the verifier expect? | [All 27 expected types](ExpectedStatements.lean) |
 | How can I repeat the machine verification? | [Instructions and scope](VERIFICATION.md) |
 | Which results come from earlier work? | [Annotated references and contributions](REFERENCES.md) |
 

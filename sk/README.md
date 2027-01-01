@@ -34,13 +34,19 @@ Pre $c>1$ označme $V_c$ množinu všetkých pravdepodobnostných mier na $[0,\i
 
 Pri $c=4$ je prvý moment $2$ a druhý $16$. Priemer funkcie $1/(1+x)$ na jednej mriežke by potom musel byť súčasne $1/(2+1)=1/3$ aj $2/(16+2)=1/9$. [Dôkaz vysvetľuje, odkiaľ obe podmienky pochádzajú](PROOF.md#cell) a prečo sa vylučujú pri každom $c>1$.
 
+### Čo platí aj pre iné momenty
+
+[V šiestej časti písomného dôkazu](PROOF.md#general) skúmame Hamburgerovu úlohu na reálnej osi a Stieltjesovu úlohu na nezápornej polpriamke. Hľadáme pravdepodobnostné miery s predpísanými momentmi všetkých nezáporných celočíselných rádov. Predpokladáme, že aspoň jedna taká miera existuje.
+
+**Množina riešení je Choquetovým simplexom práve vtedy, keď obsahuje jedinú mieru.** Ak existuje viac riešení, niektorá miera má aspoň kontinuum reprezentácií ako zmes krajných bodov.
+
 ## Čo sa dá skontrolovať
 
 | Otázka | Kde nájdete odpoveď |
 |---|---|
 | Čo presne sa dokázalo? | [Úplná formulácia hlavnej vety v Lean 4](LognormalSimplex.lean) |
 | Ktoré rozdelenie má viac reprezentácií? | [Konkrétny príklad a písomný dôkaz](PROOF.md#example) |
-| Platí niečo podobné aj pre iné momenty? | [Všeobecný dôsledok pre jednu premennú](PROOF.md#general) |
+| Aké znenia viet očakáva overovač? | [Všetkých 27 očakávaných typov](ExpectedStatements.lean) |
 | Ako zopakovať strojovú kontrolu? | [Postup a rozsah overenia](VERIFICATION.md) |
 | Čo pochádza zo starších prác? | [Komentovaná literatúra a autorské podiely](REFERENCES.md) |
 

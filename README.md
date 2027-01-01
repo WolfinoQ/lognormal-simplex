@@ -6,6 +6,14 @@
 
 Richard Arratia, Larry Goldstein and Fred Kochman asked this question in [*Size bias for one and all*](https://doi.org/10.1214/13-PS221), *Probability Surveys* **16** (2019). See [§ 9, equation (58)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=39) for the moment condition and [page 46](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=46) for the question.
 
+## Beyond lognormal moments
+
+Consider probability measures on the real line (the Hamburger problem) or on the nonnegative half-line (the Stieltjes problem). Prescribe the moments of every nonnegative integer order and assume at least one solution exists.
+
+**The solution set is a Choquet simplex if and only if the moments determine a unique measure.** If there are several solutions, some measure has at least a continuum of distinct representations as a mixture of extreme points.
+
+[Section 6 of the written proof](eng/PROOF.md#general) gives the general argument. In the lognormal case, [Lean verifies the negative answer](eng/VERIFICATION.md) for every $c>1$. The conclusion about the number of representations also uses Choquet’s existence theorem.
+
 ## Read the proof
 
 Both editions contain the same mathematical argument and Lean 4 proof. Choose one edition to run the verification.
@@ -18,8 +26,6 @@ Both editions contain the same mathematical argument and Lean 4 proof. Choose on
 | [Installation and verification](eng/VERIFICATION.md) | [Installation and verification](sk/VERIFICATION.md) |
 | [References and credits](eng/REFERENCES.md) | [References and credits](sk/REFERENCES.md) |
 | [Citation](eng/CITATION.cff) | [Citation](sk/CITATION.cff) |
-
-The Lean proof establishes the negative answer for every $c>1$. The written proof uses Choquet’s existence theorem to show that some distributions admit at least a continuum of representations. The [verification guide](eng/VERIFICATION.md) explains which steps are formalized.
 
 ## How a glucose alarm led us to a question about probability
 

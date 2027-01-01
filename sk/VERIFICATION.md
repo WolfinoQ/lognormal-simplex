@@ -22,17 +22,22 @@ Ak už máte v projekte pripravenú zodpovedajúcu verziu Mathlib, môžete prej
 lake env lean --run Verify.lean
 ~~~
 
-[Verify.lean](Verify.lean) spúšťa prekladač postupne s dvoma vláknami. Prekladá do nového dočasného priečinka a overuje, že odtiaľ načítal všetky moduly projektu Lognormal Simplex. Podkladom je knižnica Mathlib s jej závislosťami. Program oddelí deklarácie projektu, odmietne nové axiómy, neúplné dôkazy a deklarácie označené `unsafe` alebo `partial`. Potom cez [`Lean.Environment.replay`](https://github.com/leanprover/lean4/blob/v4.24.0/src/Lean/Replay.lean) predloží deklarácie znova jadru Lean.
+[Verify.lean](Verify.lean) kontroluje zvolené jazykové vydanie v troch krokoch.
+
+1. **Kontrola súborov.** V každom vydaní má byť 18 súborov Lean. Patrí sem 16 dôkazových modulov, súbor [ExpectedStatements.lean](ExpectedStatements.lean) a samotný overovač. Pred prekladom a znova pred ohlásením úspechu overovač skontroluje zoznam súborov aj vo všetkých podpriečinkoch. Vynechá len položky `.lake` a `.git` v koreni vydania. Pri chýbajúcom alebo nadbytočnom súbore `.lean` či symbolickom odkaze v kontrolovanom strome overenie zlyhá.
+2. **Opätovná kontrola dôkazov.** Overovač postupne preloží dôkazové moduly a očakávané znenia viet s dvoma vláknami do nového dočasného priečinka. Skontroluje, odkiaľ sa každý modul načítal, a cez [`Lean.Environment.replay`](https://github.com/leanprover/lean4/blob/v4.24.0/src/Lean/Replay.lean) znova predloží deklarácie jadru Leanu. Odmietne nové axiómy, neúplné dôkazy a deklarácie označené `unsafe` alebo `partial`. Vo všetkých týchto deklaráciách povoľuje iba štandardné axiómy `propext`, `Classical.choice` a `Quot.sound`.
+3. **Porovnanie znení viet.** Pri každej z 27 viet jadro skontroluje, či je jej typ definične rovný očakávanému výroku. Ak napríklad záver vety `nieJeSimplex` nahradíme výrokom `True`, kontrola zlyhá aj pri rovnakom mene a rovnakých axiómach. Päť záverov v tabuľke nižšie je zapísaných samostatne len pomocou Mathlib a miestnych definícií v súbore `ExpectedStatements.lean`. Ďalších 22 tvrdení využíva aj definície z dôkazových modulov.
 
 Úspešný beh má návratový kód nula. Pri dodanej verzii sa po výpise axióm končí riadkami
 
 ~~~text
+Počet typov viet overených podľa ExpectedStatements.lean je 27.
 Jadro Lean overilo všetky deklarácie projektu (16 modulov).
 Počet deklarácií je 260, z toho 194 viet vrátane pomocných.
 Kontrola prešla bez nových axióm a bez nedokončených dôkazov.
 ~~~
 
-Počet zahŕňa aj pomocné deklarácie vytvorené prekladačom. Program zvlášť overuje prítomnosť 27 pomenovaných viet. Pri piatich nižšie uvedených záveroch povoľuje iba štandardné axiómy `propext`, `Classical.choice` a `Quot.sound`. Kontrola používa to isté jadro Lean a dôveruje importovaným knižniciam. Nepotvrdzuje historické prvenstvo ani správnosť prekladu otázky z článku do formálneho jazyka.
+Počty sa týkajú 16 dôkazových modulov vrátane deklarácií vytvorených prekladačom. Očakávané znenia viet sa kontrolujú osobitne. Overenie sa opiera o to isté jadro Leanu, importované knižnice, overovač a očakávané znenia viet. Zhodu formalizácie s otázkou v článku treba posúdiť aj matematicky. Overenie nepotvrdzuje historické prvenstvo.
 
 ## Čo presne Lean kontroluje
 
@@ -67,9 +72,12 @@ Písomná lema 3 pracuje s normalizovanými mierami a všeobecným $z$. Lean pou
 ## Riešenie problémov a súkromie
 
 * Ak sťahovanie zlyhá, skontrolujte pripojenie a miesto na disku. V tom istom priečinku zopakujte prvý krok. Príkazom `lake --version` overte, že Lake používa Lean 4.24.0.
-* Ak overenie zlyhá, skontrolujte, či dočasný priečinok existuje a dá sa doň zapisovať. Overovač oznámi názov prekladaného modulu. Výpis prekladača potlačí, pretože chybové správy môžu obsahovať lokálne cesty. Podrobnosti získate lokálne príkazom `lake build LognormalSimplex`. Samotný úspešný preklad nezahŕňa opätovnú kontrolu jadrom z druhého kroku.
+* Ak sa zoznam súborov nezhoduje, skontrolujte chýbajúce súbory a nadbytočné súbory `.lean` vrátane záložných kópií. Pri nezhode typov porovnajte označenú vetu s príslušným výrokom v súbore [ExpectedStatements.lean](ExpectedStatements.lean).
+* Ak overenie zlyhá, skontrolujte, či dočasný priečinok existuje a dá sa doň zapisovať. Overovač oznámi názov prekladaného modulu. Výpis prekladača potlačí, pretože chybové správy môžu obsahovať lokálne cesty. Podrobnosti získate lokálne príkazmi `lake build LognormalSimplex` a potom `lake env lean ExpectedStatements.lean`. Samotný úspešný preklad nezahŕňa opätovnú kontrolu jadrom z druhého kroku.
 * Overovač používa vyhľadávacie cesty Leanu a dočasný priečinok. Neodosiela súbory. Pri sťahovaní závislostí sa nástroje pripájajú k externým serverom. Elan, Git, Lake aj prekladač môžu vo svojich správach uviesť lokálne cesty. Pred zdieľaním skontrolujte výpisy aj snímky obrazovky.
 
 ## Reprodukovateľnosť
 
-Projekt používa [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) a [túto revíziu Mathlib](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). Pred premenovaním projektu sme otestovali inštaláciu zo zdrojového archívu ZIP v oddelenom profile s novou inštaláciou Leanu a prázdnou vyrovnávacou pamäťou závislostí. Po premenovaní balíka na `lognormal_simplex` a knižnice Leanu na `LognormalSimplex` sme obe jazykové verzie znova preložili zo zdrojov a zopakovali kontrolu jadrom s lokálne dostupnými závislosťami. Revízie závislostí zostali rovnaké.
+Projekt používa [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) a [túto revíziu Mathlib](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). Obe vydania sme otestovali s novou inštaláciou Leanu v oddelenom profile. Revízie všetkých deviatich závislostí sa zhodovali s dodanými manifestmi.
+
+Dve skúšky zlyhania si môžete zopakovať na samostatných kópiách vydania. V jednej pridajte vedľa overovača prázdny súbor `Extra.lean`. V druhej nahraďte záver a dôkaz vety `nieJeSimplex` zápisom `True := (And.intro True.intro (AGK_original c hc)).left`. Parametre vety a očakávané znenie ponechajte bez zmeny. V oboch kópiách spustite druhý krok. Prvý pokus sa má skončiť pred prekladom, druhý má ohlásiť nezhodu typu vety `LognormalSimplex.nieJeSimplex`. Oba majú vrátiť kód 1.

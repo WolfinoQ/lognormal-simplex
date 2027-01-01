@@ -35,6 +35,31 @@ private def reject {α : Type} (msg : String) : IO α := do
   IO.eprintln msg
   throw <| IO.userError "LognormalSimplex"
 
+private def compilationOrder := projectModules.push `ExpectedStatements
+
+/-- Prejdeme celé jazykové vydanie vrátane súborov Lean mimo grafu importov. -/
+private def checkSources : IO Unit := do
+  let root : System.FilePath := "."
+  let mut pending := #[root]
+  let mut missing := (compilationOrder.push `Verify).map (modToFilePath root · "lean")
+  repeat
+    let some dir := pending.back? | break
+    pending := pending.pop
+    for entry in ← dir.readDir do
+      if dir == root && (entry.fileName == ".lake" || entry.fileName == ".git") then
+        continue
+      match (← entry.path.symlinkMetadata).type with
+      | .dir => pending := pending.push entry.path
+      | .symlink =>
+        reject "V zdrojovom strome nie sú podporované symbolické odkazy."
+      | kind =>
+        if entry.fileName.toLower.endsWith ".lean" then
+          unless kind == .file && missing.contains entry.path do
+            reject "Neočakávaný zdrojový súbor Lean. Skontrolujte zoznam vo Verify.lean."
+          missing := missing.erase entry.path
+  if let some path := missing[0]? then
+    reject s!"Chýba zdrojový súbor Lean {path}"
+
 private def checkTempDir : IO Unit := do
   let keys := if System.Platform.isWindows then ["TMP", "TEMP", "TMPDIR"] else ["TMPDIR"]
   for key in keys do
@@ -49,7 +74,7 @@ private def compileProject (dir : System.FilePath) : IO Unit := do
   let lean ← IO.appPath
   let searchDirs := System.SearchPath.parse ((← IO.getEnv "LEAN_PATH").getD "")
   let env := #[("LEAN_PATH", some (System.SearchPath.toString (dir :: searchDirs)))]
-  for m in projectModules do
+  for m in compilationOrder do
     let src := modToFilePath "." m "lean"
     let dst := modToFilePath dir m "olean"
     IO.println s!"Prekladám {m}"
@@ -64,25 +89,80 @@ private def compileProject (dir : System.FilePath) : IO Unit := do
     unless (← child.wait) == 0 do
       reject s!"Preklad modulu {m} zlyhal."
 
-private def checkAxioms (e : Environment) : IO Unit := do
+private def theoremNames : Array Name := #[
+    `LognormalSimplex.nieJeSimplex,
+    `LognormalSimplex.Refinement.Tests.obstruction,
+    `LognormalSimplex.Refinement.Family.no_refines,
+    `LognormalSimplex.Refinement.ZSum.iff_tsum,
+    `LognormalSimplex.Refinement.refines_of_meets,
+    `LognormalSimplex.Refinement.Three.site_injective,
+    `LognormalSimplex.Refinement.Three.shift_identity,
+    `LognormalSimplex.Refinement.Three.recurrence,
+    `LognormalSimplex.Refinement.Three.atomic_failure,
+    `LognormalSimplex.Refinement.Three.cone_eq,
+    `LognormalSimplex.Refinement.Three.pack_iff,
+    `LognormalSimplex.Refinement.Three.transfer,
+    `LognormalSimplex.Refinement.Three.no_refinement,
+    `LognormalSimplex.Refinement.Three.no_meets,
+    `LognormalSimplex.Refinement.Three.AGK,
+    `LognormalSimplex.Refinement.Three.no_unique_family,
+    `LognormalSimplex.Refinement.Three.boundary_measurable,
+    `LognormalSimplex.Refinement.Three.AGK_weakBorel,
+    `LognormalSimplex.Refinement.Three.AGK_family,
+    `LognormalSimplex.Refinement.Three.AGK58_eq,
+    `LognormalSimplex.Refinement.Three.AGK_original,
+    `LognormalSimplex.Refinement.Three.no_common_maximum,
+    `LognormalSimplex.Refinement.Three.barycentre_iff,
+    `LognormalSimplex.Refinement.Three.AGK_barycentre,
+    `LognormalSimplex.Refinement.Three.segment_injective,
+    `LognormalSimplex.Refinement.Three.continuum_family,
+    `LognormalSimplex.Refinement.Three.AGK_continuum]
+
+private abbrev Declarations := Std.HashMap Name ConstantInfo
+
+/-- Porovnávame výroky. Parametre univerz spárujeme podľa poradia. -/
+private def checkStatements (e : Environment) (items specs : Declarations) : IO Unit := do
+  let mut seen : NameSet := {}
+  for name in theoremNames do
+    let some (.thmInfo thm) := items.get? name
+      | reject s!"Chýba očakávaná veta {name}"
+    let key := Name.str `Expected name.getString!
+    let some (.defnInfo spec) := specs.get? key
+      | reject s!"Chýba očakávané znenie vety {name}"
+    unless spec.type.isProp && !seen.contains key &&
+        spec.levelParams.length == thm.levelParams.length do
+      reject s!"Neplatná špecifikácia vety {name}"
+    seen := seen.insert key
+    let expected := spec.value.instantiateLevelParams spec.levelParams
+      (thm.levelParams.map mkLevelParam)
+    let .ok true := Kernel.isDefEq e {} thm.type expected
+      | reject s!"Typ vety {name} sa nezhoduje s očakávaným znením."
+  for (name, ci) in specs do
+    if ci.type.isProp && !seen.contains name then
+      reject s!"Nepoužité očakávané znenie {name}"
+
+/-- Pre všetky deklarácie používame spoločnú množinu navštívených závislostí. -/
+private def checkAxioms (e : Environment) (items specs : Declarations) : IO Unit := do
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
-  let ctx : Core.Context := { fileName := "Verify.lean", fileMap := default }
-  for n in [`LognormalSimplex.nieJeSimplex, `LognormalSimplex.Refinement.Three.AGK_family,
-            `LognormalSimplex.Refinement.Three.AGK_barycentre, `LognormalSimplex.Refinement.Three.no_common_maximum,
-            `LognormalSimplex.Refinement.Three.AGK_continuum] do
-    let (ax, _) ← Core.CoreM.toIO (Lean.collectAxioms n) ctx { env := e }
-    unless ax.all (fun a => allowed.contains a) do
-      reject s!"Neočakávané axiómy vo vete {n} {ax}"
-    IO.println s!"Axiómy vety {n} {ax}"
+  let mut state : CollectAxioms.State := {}
+  for group in [items, specs] do
+    for (name, _) in group do
+      let (_, next) := ((CollectAxioms.collect name).run e).run state
+      state := next
+      unless state.axioms.all (fun a => allowed.contains a) do
+        reject s!"Neočakávané axiómy v {name} {state.axioms}"
+  let used := allowed.filter (fun a => state.axioms.contains a)
+  IO.println s!"Axiómy použité v dôkaze a očakávaných zneniach {used}"
 
 private def verifyProject (dir : System.FilePath) : IO Unit := do
   initSearchPath (← findSysroot)
   searchPathRef.modify (dir :: ·)
-  for m in projectModules do
+  for m in compilationOrder do
     let path ← IO.FS.realPath (← findOLean m)
     unless path == (← IO.FS.realPath (modToFilePath dir m "olean")) do
       reject s!"Modul {m} pochádza z iného adresára."
   IO.println "Znova overujem deklarácie jadrom Lean."
+  (← IO.getStdout).flush
   let base ← importModules #[
     {module := `Mathlib.Algebra.Order.Interval.Finset.SuccPred},
     {module := `Mathlib.Analysis.SpecialFunctions.Pow.Real},
@@ -97,13 +177,16 @@ private def verifyProject (dir : System.FilePath) : IO Unit := do
     {module := `Mathlib.MeasureTheory.Measure.ProbabilityMeasure},
     {module := `Mathlib.MeasureTheory.Measure.Sub},
     {module := `Mathlib.Topology.Instances.ENNReal.Lemmas}] {}
-  let built ← importModules #[{module := `LognormalSimplex}] {}
-  let extra := built.header.moduleNames.filter fun n => !base.header.moduleNames.contains n
-  unless extra.size == projectModules.size && projectModules.all (fun n => extra.contains n) do
+  let built ← importModules #[{module := `ExpectedStatements}] {}
+  let extra := built.header.moduleNames.filter fun n => (base.getModuleIdx? n).isNone
+  unless extra.size == compilationOrder.size && compilationOrder.all (fun n => extra.contains n) do
     reject "Neočakávané moduly v projekte."
-  let mut items : Std.HashMap Name ConstantInfo := {}
+  let some specIdx := built.getModuleIdx? `ExpectedStatements
+    | reject "Chýba modul ExpectedStatements."
+  let mut items : Declarations := {}
+  let mut specs : Declarations := {}
   let mut proofs := 0
-  for (name,ci) in built.constants do
+  for (name, ci) in built.constants do
     if base.constants.contains name then continue
     if ci.isUnsafe || ci.isPartial then
       reject s!"Neoveriteľná deklarácia {name}"
@@ -111,49 +194,28 @@ private def verifyProject (dir : System.FilePath) : IO Unit := do
       reject s!"Nová axióma {name}"
     if ci.type.hasSorry || (ci.value? true).any Expr.hasSorry then
       reject s!"Neúplný dôkaz {name}"
+    if built.getModuleIdxFor? name == some specIdx then
+      specs := specs.insert name ci
+      continue
     if let .thmInfo _ := ci then proofs := proofs + 1
     items := items.insert name ci
-  let checked ← Environment.replay items base
-  for (name, _) in items do
-    unless (checked.find? name).isSome do
-      reject s!"Chýba deklarácia {name}"
-  for name in [
-      `LognormalSimplex.nieJeSimplex,
-      `LognormalSimplex.Refinement.Tests.obstruction,
-      `LognormalSimplex.Refinement.Family.no_refines,
-      `LognormalSimplex.Refinement.ZSum.iff_tsum,
-      `LognormalSimplex.Refinement.refines_of_meets,
-      `LognormalSimplex.Refinement.Three.site_injective,
-      `LognormalSimplex.Refinement.Three.shift_identity,
-      `LognormalSimplex.Refinement.Three.recurrence,
-      `LognormalSimplex.Refinement.Three.atomic_failure,
-      `LognormalSimplex.Refinement.Three.cone_eq,
-      `LognormalSimplex.Refinement.Three.pack_iff,
-      `LognormalSimplex.Refinement.Three.transfer,
-      `LognormalSimplex.Refinement.Three.no_refinement,
-      `LognormalSimplex.Refinement.Three.no_meets,
-      `LognormalSimplex.Refinement.Three.AGK,
-      `LognormalSimplex.Refinement.Three.no_unique_family,
-      `LognormalSimplex.Refinement.Three.boundary_measurable,
-      `LognormalSimplex.Refinement.Three.AGK_weakBorel,
-      `LognormalSimplex.Refinement.Three.AGK_family,
-      `LognormalSimplex.Refinement.Three.AGK58_eq,
-      `LognormalSimplex.Refinement.Three.AGK_original,
-      `LognormalSimplex.Refinement.Three.no_common_maximum,
-      `LognormalSimplex.Refinement.Three.barycentre_iff,
-      `LognormalSimplex.Refinement.Three.AGK_barycentre,
-      `LognormalSimplex.Refinement.Three.segment_injective,
-      `LognormalSimplex.Refinement.Three.continuum_family,
-      `LognormalSimplex.Refinement.Three.AGK_continuum] do
-    let some (.thmInfo _) := checked.find? name
-      | reject s!"Chýba očakávaná veta {name}"
-  checkAxioms checked
-  IO.println s!"Jadro Lean overilo všetky deklarácie projektu ({extra.size} modulov)."
+  let proof ← Environment.replay items base
+  let checked ← Environment.replay specs proof
+  for group in [items, specs] do
+    for (name, _) in group do
+      unless (checked.find? name).isSome do
+        reject s!"Chýba deklarácia {name}"
+  checkStatements checked items specs
+  checkAxioms checked items specs
+  checkSources
+  IO.println s!"Počet typov viet overených podľa ExpectedStatements.lean je {theoremNames.size}."
+  IO.println s!"Jadro Lean overilo všetky deklarácie projektu ({projectModules.size} modulov)."
   IO.println s!"Počet deklarácií je {items.size}, z toho {proofs} viet vrátane pomocných."
   IO.println "Kontrola prešla bez nových axióm a bez nedokončených dôkazov."
 
 def main : IO UInt32 := do
   try
+    checkSources
     checkTempDir
     IO.FS.withTempDir fun dir => do
       compileProject dir
