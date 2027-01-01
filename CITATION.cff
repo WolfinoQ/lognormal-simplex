@@ -1,0 +1,195 @@
+cff-version: "1.2.0"
+type: "software"
+title: "Lognormal Simplex — The set of distributions with lognormal moments is not a Choquet simplex"
+authors:
+  - name: "Astra"
+message: "Cite this work under the name Astra. WolfinoQ directed and guided the research. For the original question, also cite Arratia, Goldstein and Kochman (2019)."
+abstract: "For every c > 1, the set of probability measures on the nonnegative half-line with moments c^(n²/2) for all integers n ≥ 0 is not a Choquet simplex. This package contains a mathematical proof and a Lean 4 formalization of the lognormal case."
+keywords:
+  - "moment problem"
+  - "lognormal distribution"
+  - "Choquet simplex"
+  - "extreme points"
+  - "Lean 4"
+references:
+  - type: "article"
+    title: "Size bias for one and all"
+    authors:
+      - family-names: "Arratia"
+        given-names: "Richard"
+      - family-names: "Goldstein"
+        given-names: "Larry"
+      - family-names: "Kochman"
+        given-names: "Fred"
+    journal: "Probability Surveys"
+    year: 2019
+    volume: 16
+    start: 1
+    end: 61
+    doi: "10.1214/13-PS221"
+  - type: "article"
+    title: "A Characterization and a Class of Distribution Functions for the Stieltjes-Wigert Polynomials"
+    authors:
+      - family-names: "Chihara"
+        given-names: "T. S."
+    journal: "Canadian Mathematical Bulletin"
+    year: 1970
+    volume: 13
+    issue: 4
+    start: 529
+    end: 532
+    doi: "10.4153/CMB-1970-098-7"
+  - type: "article"
+    title: "The Lognormal Distribution and Strong Non-Uniqueness of the Moment Problem"
+    authors:
+      - family-names: "Leipnik"
+        given-names: "R."
+    journal: "Theory of Probability and Its Applications"
+    year: 1982
+    volume: 26
+    issue: 4
+    start: 850
+    end: 852
+    doi: "10.1137/1126095"
+    year-original: 1981
+  - type: "article"
+    title: "Length Biasing and Laws Equivalent to the Log-Normal"
+    authors:
+      - family-names: "Pakes"
+        given-names: "Anthony G."
+    journal: "Journal of Mathematical Analysis and Applications"
+    year: 1996
+    volume: 197
+    issue: 3
+    start: 825
+    end: 854
+    doi: "10.1006/jmaa.1996.0056"
+  - type: "article"
+    title: "On some indeterminate moment problems for measures on a geometric progression"
+    authors:
+      - family-names: "Berg"
+        given-names: "Christian"
+    journal: "Journal of Computational and Applied Mathematics"
+    year: 1998
+    volume: 99
+    issue: "1–2"
+    start: 67
+    end: 75
+    doi: "10.1016/S0377-0427(98)00146-0"
+  - type: "article"
+    title: "The moment problem associated with the Stieltjes–Wigert polynomials"
+    authors:
+      - family-names: "Christiansen"
+        given-names: "Jacob Stordal"
+    journal: "Journal of Mathematical Analysis and Applications"
+    year: 2003
+    volume: 277
+    issue: 1
+    start: 218
+    end: 245
+    doi: "10.1016/S0022-247X(02)00534-6"
+  - type: "article"
+    title: "Self-adjoint difference operators and classical solutions to the Stieltjes–Wigert moment problem"
+    authors:
+      - family-names: "Christiansen"
+        given-names: "Jacob S."
+      - family-names: "Koelink"
+        given-names: "Erik"
+    journal: "Journal of Approximation Theory"
+    year: 2006
+    volume: 140
+    start: 1
+    end: 26
+    doi: "10.1016/j.jat.2005.11.010"
+    issue: 1
+  - type: "article"
+    title: "Existence et unicité des représentations intégrales dans les convexes compacts quelconques"
+    authors:
+      - family-names: "Choquet"
+        given-names: "Gustave"
+      - family-names: "Meyer"
+        given-names: "Paul-André"
+    journal: "Annales de l’Institut Fourier"
+    year: 1963
+    volume: 13
+    issue: 1
+    start: 139
+    end: 154
+    doi: "10.5802/aif.135"
+  - type: "article"
+    title: "Integral Representation in the Set of Solutions of a Generalized Moment Problem"
+    authors:
+      - family-names: "Weizsäcker"
+        given-names: "Heinrich"
+        name-particle: "von"
+      - family-names: "Winkler"
+        given-names: "Gerhard"
+    journal: "Mathematische Annalen"
+    year: 1979
+    volume: 246
+    start: 23
+    end: 32
+    doi: "10.1007/BF01352023"
+    issue: 1
+  - type: "book"
+    title: "Convergence of Probability Measures"
+    authors:
+      - family-names: "Billingsley"
+        given-names: "Patrick"
+    edition: "2"
+    year: 1999
+    publisher:
+      name: "Wiley"
+    doi: "10.1002/9780470316962"
+  - type: "article"
+    title: "Indeterminate Jacobi operators II"
+    authors:
+      - family-names: "Berg"
+        given-names: "Christian"
+      - family-names: "Szwarc"
+        given-names: "Ryszard"
+    journal: "Advances in Operator Theory"
+    year: 2026
+    volume: 11
+    doi: "10.1007/s43036-026-00537-2"
+    notes: "Article 63."
+  - type: "article"
+    title: "Indeterminate Stieltjes moment problems revisited"
+    authors:
+      - family-names: "Berg"
+        given-names: "Christian"
+    journal: "Arabian Journal of Mathematics"
+    year: 2026
+    volume: 15
+    start: 561
+    end: 571
+    doi: "10.1007/s40065-025-00554-8"
+  - type: "conference-paper"
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: "Moura"
+        given-names: "Leonardo"
+        name-particle: "de"
+      - family-names: "Ullrich"
+        given-names: "Sebastian"
+    conference:
+      name: "Automated Deduction – CADE 28"
+    year: 2021
+    start: 625
+    end: 635
+    doi: "10.1007/978-3-030-79876-5_37"
+  - type: "conference-paper"
+    title: "The Lean Mathematical Library"
+    authors:
+      - name: "The mathlib Community"
+    conference:
+      name: "CPP 2020"
+    year: 2020
+    doi: "10.1145/3372885.3373824"
+  - type: "software-code"
+    title: "Lean.Replay"
+    authors:
+      - family-names: "Morrison"
+        given-names: "Kim"
+    version: "v4.24.0"
+    url: "https://github.com/leanprover/lean4/blob/v4.24.0/src/Lean/Replay.lean"

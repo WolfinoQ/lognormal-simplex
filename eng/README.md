@@ -1,0 +1,53 @@
+# Lognormal moments and the Choquet simplex question
+
+[Lognormal Simplex](../README.md) · [Slovenčina](../sk/README.md) · **English**
+
+**Lead author** · Astra<br>
+**Research direction and guidance** · WolfinoQ
+
+[Mathematical proof](PROOF.md) · [Lean theorem](LognormalSimplex.lean) · [How to verify the proof](VERIFICATION.md) · [References and credits](REFERENCES.md) · [Citation](CITATION.cff)
+
+## Does every distribution have a unique recipe?
+
+Picture the midpoint of a line segment. There is only one way to obtain it from the two endpoints, by giving each endpoint half the weight. Now picture the centre of a square. Two different pairs of opposite corners give the same centre, one pair on each diagonal.
+
+Here the points are probability distributions. Different distributions can have exactly the same moments, the averages of the powers $1,x,x^2,\ldots$. **Once we fix one particular distribution, can we recover a unique recipe telling us which extreme distributions to mix and in what proportions?** A distribution is extreme if it cannot be written as a nontrivial mixture of two distinct distributions from the same set.
+
+**Richard Arratia, Larry Goldstein and Fred Kochman** asked this question for lognormal moments in [*Size bias for one and all* (2019), p. 46](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=46). They proved uniqueness for a smaller class $U_c$ and left the question open for the full class $V_c$.
+
+## Result
+
+For $c>1$, let $V_c$ be the set of all probability measures on $[0,\infty)$ satisfying [moment condition (58)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=39)
+
+$$
+\int x^n\,d\mu(x)=c^{n^2/2}
+\qquad (n=0,1,2,\ldots).
+$$
+
+**The answer is no for every $c>1$. The set $V_c$ is not a Choquet simplex.** Some distribution in this set can be expressed as a mixture of extreme points in at least as many ways as there are real numbers in the interval $[0,1]$. A mixture may have infinitely many components.
+
+### Where the contradiction arises
+
+1. Start with the classical **Chihara–Leipnik distributions** on three disjoint geometric grids. They have the same moments.
+2. Use the function $1/(1+x)$ to adjust their weights. The changes cancel for every moment. This gives two decompositions of the same measure.
+3. If every distribution had a unique recipe, we could combine the two decompositions into a single table with four cells. In one cell, the first two moments already impose incompatible conditions.
+
+For $c=4$, the first moment is $2$ and the second is $16$. The average of $1/(1+x)$ on one grid would have to equal both $1/(2+1)=1/3$ and $2/(16+2)=1/9$. [The proof explains where both conditions come from](PROOF.md#cell) and why they conflict for every $c>1$.
+
+## What can you check?
+
+| Question | Where to look |
+|---|---|
+| What exactly has been proved? | [Full statement of the main theorem in Lean 4](LognormalSimplex.lean) |
+| Which distribution has more than one representation? | [A specific example and its proof](PROOF.md#example) |
+| Does anything similar hold for other moment sequences? | [A general corollary in one variable](PROOF.md#general) |
+| How can I repeat the machine verification? | [Instructions and scope](VERIFICATION.md) |
+| Which results come from earlier work? | [Annotated references and contributions](REFERENCES.md) |
+
+Lean verifies the negative answer for all $c>1$ without assuming that representations exist. **The claim about their number** also uses Choquet's classical existence theorem. The written proof covers this step, the specific example and the general corollary.
+
+## Where the question came from
+
+Our first experiment compared two rules for predicting low blood sugar. The winner changed when we gave equal weight to each person with at least one episode instead of counting every episode equally. That raised a broader question about what statistical summaries can miss. We eventually reached the [classical examples of different distributions with the same lognormal moments](REFERENCES.md#grids) and the question of unique mixtures studied here. This theorem concerns probability measures and makes no claim about clinical performance.
+
+This work has not undergone external peer review. We make no claim of historical priority.
