@@ -27,7 +27,7 @@ Bod $\nu$ konvexnej množiny $K$ je **krajný**, ak každá rovnosť $\nu=t\mu+(
 ```math
 \mu(B)=\int_{\mathrm{ext} K}\nu(B)\,d\pi(\nu)
 \quad\text{pre každú borelovskú množinu } B\subseteq E.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Pre kompaktnú metrizovateľnú konvexnú množinu je podmienka, že každý bod má práve jednu takú reprezentáciu, charakterizáciou Choquetovho simplexu. [Choquet a Meyer](REFERENCES.md#choquet) dávajú aj formuláciu cez usporiadanie kužeľa. Obe podmienky vyvrátime priamo.
@@ -37,7 +37,7 @@ Pre kompaktnú metrizovateľnú konvexnú množinu je podmienka, že každý bod
 ```math
 \mu(B)=\int_A \nu_a(B)\,d\rho(a)
 \quad\text{pre všetky borelovské } B.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Na dôkaz stačí zostrojiť dva rozklady tej istej konečnej miery, ktoré nemajú spoločné zjemnenie v momentovom kuželi. Najprv odvodíme, prečo by existencia práve jednej reprezentácie v (2) pre každú mieru zaručila spoločné zjemnenie.
@@ -65,7 +65,7 @@ u & v & p+q
 a+b&=p,& d+e&=q,\\
 a+d&=u,& b+e&=v.
 \end{aligned}
-\tag{3}
+\qquad\text{(3)}
 ```
 
 Ak taká tabuľka existuje pre každú uvedenú štvoricu, kužeľ má **Rieszovu vlastnosť zjemnenia**.
@@ -111,7 +111,7 @@ Vzory $p,q,u,v$ pod $T$ spĺňajú rovnakú rovnosť súčtov vďaka aditivite a
 $$
 \sum_{i=0}^2\lambda_i=0,\qquad
 \sum_{i=0}^2\lambda_i b_i=0
-\tag{4}
+\qquad\text{(4)}
 $$
 
 majú nenulové reálne riešenie. Môžeme ho normalizovať tak, aby $\max_i|\lambda_i|=1$.
@@ -147,7 +147,7 @@ $$
 
 $$
 a=u|_{S_i}=(\alpha_i+\varepsilon\lambda_i h)\mu_i.
-\tag{5}
+\qquad\text{(5)}
 $$
 
 Ak by $a\in C$, každý jeho moment by sa rovnal $a(E)m_n$. Dosadením (5) dostaneme
@@ -161,7 +161,7 @@ Pretože $\varepsilon\lambda_i\ne0$, muselo by platiť $`\int x^n h\,d\mu_i=b_i 
 
 $$
 b_i(m_1-z)=1,\qquad b_i(m_2-zm_1)=m_1.
-\tag{6}
+\qquad\text{(6)}
 $$
 
 Od druhej rovnice odčítame prvú vynásobenú $m_1$. Vyjde $b_i(m_2-m_1^2)=0$. Prvá rovnica vylučuje $b_i=0$. Nulový rozptyl by však každé riešenie sústredil do jediného bodu $m_1$, čo odporuje disjunktnosti množín plnej miery. Políčko (5) teda nepatrí do $C$ a zjemnenie neexistuje. $\square$

@@ -27,7 +27,7 @@ A point $\nu$ of a convex set $K$ is **extreme** if every identity $\nu=t\mu+(1-
 ```math
 \mu(B)=\int_{\mathrm{ext} K}\nu(B)\,d\pi(\nu)
 \quad\text{for every Borel set } B\subseteq E.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 For a compact metrizable convex set, the requirement that every point have exactly one such representation characterizes a Choquet simplex. [Choquet and Meyer](REFERENCES.md#choquet) also give a formulation in terms of the order on the cone. We show directly that both conditions fail.
@@ -37,7 +37,7 @@ For a compact metrizable convex set, the requirement that every point have exact
 ```math
 \mu(B)=\int_A \nu_a(B)\,d\rho(a)
 \quad\text{for all Borel sets } B.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 It suffices to construct two decompositions of the same finite measure with no common refinement in the moment cone. We first show why the existence of exactly one representation in (2) for every measure would guarantee such a refinement.
@@ -65,7 +65,7 @@ u & v & p+q
 a+b&=p,& d+e&=q,\\
 a+d&=u,& b+e&=v.
 \end{aligned}
-\tag{3}
+\qquad\text{(3)}
 ```
 
 The cone has the **Riesz refinement property** if such a table exists for every quadruple satisfying the stated conditions.
@@ -111,7 +111,7 @@ By additivity and injectivity, the preimages of $p,q,u,v$ under $T$ satisfy the 
 $$
 \sum_{i=0}^2\lambda_i=0,\qquad
 \sum_{i=0}^2\lambda_i b_i=0
-\tag{4}
+\qquad\text{(4)}
 $$
 
 have a nonzero real solution. Normalize it so that $\max_i|\lambda_i|=1$.
@@ -147,7 +147,7 @@ $$
 
 $$
 a=u|_{S_i}=(\alpha_i+\varepsilon\lambda_i h)\mu_i.
-\tag{5}
+\qquad\text{(5)}
 $$
 
 If $a\in C$, each of its moments would equal $a(E)m_n$. Substituting (5) gives
@@ -161,7 +161,7 @@ Since $\varepsilon\lambda_i\ne0$, we would have $`\int x^n h\,d\mu_i=b_i m_n`$. 
 
 $$
 b_i(m_1-z)=1,\qquad b_i(m_2-zm_1)=m_1.
-\tag{6}
+\qquad\text{(6)}
 $$
 
 Subtract the first equation multiplied by $m_1$ from the second. This gives $b_i(m_2-m_1^2)=0$. The first equation rules out $b_i=0$. But zero variance would force every solution to be concentrated at the single point $m_1$, contradicting the disjointness of the sets of full measure. Hence the cell (5) cannot belong to $C$ and no refinement exists. $\square$
