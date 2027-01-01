@@ -19,10 +19,10 @@ Here the points are probability distributions. Different distributions can have 
 
 For $c>1$, let $V_c$ be the set of all probability measures on $[0,\infty)$ satisfying [moment condition (58)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=39)
 
-$$
+```math
 \int x^n\,d\mu(x)=c^{n^2/2}
 \qquad (n=0,1,2,\ldots).
-$$
+```
 
 **The answer is no for every $c>1$. The set $V_c$ is not a Choquet simplex.** Some distribution in this set can be expressed as a mixture of extreme points in at least as many ways as there are real numbers in the interval $[0,1]$. A mixture may have infinitely many components.
 

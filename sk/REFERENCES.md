@@ -52,7 +52,7 @@ V preverených prácach sme k 1. januáru 2027 nenašli skoršiu explicitnú odp
 
 ### Ako porovnať Bergov príklad s rovnicou (78)
 
-V Bergovom označení položme $q=c^{-1/2}$ a $a=q$. Pre parameter $b=\sqrt c$ z článku Arratiu, Goldsteina a Kochmana stačí zmeniť index na $j=-k-1$. Získame
+V Bergovom označení položme $q=c^{-1/2}$ a $a=q$. Pre parameter $b=\sqrt c$ z článku Arratiu, Goldsteina a Kochmana stačí zmeniť index na $j=-k-1.$ Získame
 
 $$
 q^{2k+1}=bc^j,\qquad

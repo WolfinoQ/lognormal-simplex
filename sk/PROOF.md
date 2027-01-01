@@ -54,13 +54,13 @@ tvoria presne tie konečné nezáporné miery $\eta$, pre ktoré $`\int x^n\,d\e
 
 Pre $p,q,u,v\in C$ s $p+q=u+v$ hľadáme štyri miery $a,b,d,e\in C$, ktoré vyplnia tabuľku s predpísanými súčtami.
 
+| | Prvý stĺpec | Druhý stĺpec | Súčet riadka |
+|:---|:---:|:---:|:---:|
+| Prvý riadok | $a$ | $b$ | $p$ |
+| Druhý riadok | $d$ | $e$ | $q$ |
+| **Súčet stĺpca** | $u$ | $v$ | $p+q$ |
+
 ```math
-\begin{array}{cc|c}
-a & b & p\\
-d & e & q\\ \hline
-u & v & p+q
-\end{array}
-\qquad
 \begin{aligned}
 a+b&=p,& d+e&=q,\\
 a+d&=u,& b+e&=v.

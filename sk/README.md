@@ -19,10 +19,10 @@ Pre lognormálne momenty túto otázku položili **Richard Arratia, Larry Goldst
 
 Pre $c>1$ označme $V_c$ množinu všetkých pravdepodobnostných mier na $[0,\infty)$, ktoré spĺňajú [momentovú podmienku (58)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=39)
 
-$$
+```math
 \int x^n\,d\mu(x)=c^{n^2/2}
 \qquad (n=0,1,2,\ldots).
-$$
+```
 
 **Pre každé $c>1$ je odpoveď záporná. Množina $V_c$ nie je Choquetov simplex.** Existuje v nej rozdelenie, ktoré možno vyjadriť ako zmes krajných bodov aspoň toľkými spôsobmi, koľko je reálnych čísel v intervale $[0,1]$. Zmes môže mať aj nekonečne veľa zložiek.
 

@@ -54,13 +54,13 @@ consists precisely of the finite nonnegative measures $\eta$ such that $`\int x^
 
 Given $p,q,u,v\in C$ with $p+q=u+v$, we seek four measures $a,b,d,e\in C$ that fill a table with prescribed row and column sums.
 
+| | First column | Second column | Row sum |
+|:---|:---:|:---:|:---:|
+| First row | $a$ | $b$ | $p$ |
+| Second row | $d$ | $e$ | $q$ |
+| **Column sum** | $u$ | $v$ | $p+q$ |
+
 ```math
-\begin{array}{cc|c}
-a & b & p\\
-d & e & q\\ \hline
-u & v & p+q
-\end{array}
-\qquad
 \begin{aligned}
 a+b&=p,& d+e&=q,\\
 a+d&=u,& b+e&=v.

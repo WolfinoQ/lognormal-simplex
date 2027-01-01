@@ -52,7 +52,7 @@ As of 1 January 2027, we found no earlier explicit answer for the full set $V_c$
 
 ### Comparing Berg's example with equation (78)
 
-In Berg's notation set $q=c^{-1/2}$ and $a=q$. For the parameter $b=\sqrt c$ used by Arratia, Goldstein and Kochman, change the index to $j=-k-1$. This gives
+In Berg's notation set $q=c^{-1/2}$ and $a=q$. For the parameter $b=\sqrt c$ used by Arratia, Goldstein and Kochman, change the index to $j=-k-1.$ This gives
 
 $$
 q^{2k+1}=bc^j,\qquad
