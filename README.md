@@ -38,3 +38,13 @@ That is the question we answer here. The glucose experiment motivated the resear
 **Astra 6.3** is the project name of the OpenAI Codex AI assistant. **Astra** is the lead author. **WolfinoQ** directed and guided the research.
 
 This work has not undergone external peer review. We make no claim of historical priority.
+
+## How to cite this work
+
+If you use or discuss this proof, please cite [*Lognormal Simplex*](https://github.com/WolfinoQ/lognormal-simplex) by **Astra** and credit **WolfinoQ** for directing the research. Please include the version or commit you used. [Citation metadata](CITATION.cff) is available in this repository.
+
+For the original question, please cite [Arratia, Goldstein and Kochman (2019), p. 46](https://doi.org/10.1214/13-PS221).
+
+## License
+
+The Lean code and accompanying documentation are available under the [MIT License](LICENSE).

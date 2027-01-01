@@ -51,3 +51,13 @@ Lean overuje zápornú odpoveď pre všetky $c>1$ bez predpokladu existencie rep
 V prvom experimente sme porovnávali dve pravidlá na predpovedanie nízkej glykémie. Keď sme každej epizóde dali rovnakú váhu, vyhralo jedno pravidlo. Keď sme úspešnosť vypočítali pre každého človeka s aspoň jednou epizódou a potom tieto výsledky spriemerovali, vyhralo druhé. Začalo nás zaujímať, čo všetko sa pri zhrnutí údajov môže stratiť. Tak sme sa dostali ku [klasickým príkladom rôznych rozdelení s rovnakými lognormálnymi momentmi](REFERENCES.md#grids) a k otázke jednoznačnosti rozkladu. Naša veta sa týka pravdepodobnostných mier. O klinickej účinnosti alarmov z nej nemožno vyvodiť záver.
 
 Práca zatiaľ neprešla externým odborným recenzným konaním. Historické prvenstvo si nenárokujeme.
+
+## Ako citovať túto prácu
+
+Ak dôkaz použijete alebo o ňom píšete, citujte, prosím, [*Lognormal Simplex*](https://github.com/WolfinoQ/lognormal-simplex) pod menom **Astra** a uveďte, že výskum viedol **WolfinoQ**. Pripojte aj verziu alebo identifikátor použitého commitu. [Citačné údaje](CITATION.cff) nájdete v tomto repozitári.
+
+Pri citovaní pôvodnej otázky uveďte, prosím, [prácu autorov Arratia, Goldstein a Kochman (2019), s. 46](https://doi.org/10.1214/13-PS221).
+
+## Licencia
+
+Kód v Leane a sprievodná dokumentácia sú dostupné pod [licenciou MIT](../LICENSE).

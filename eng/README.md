@@ -51,3 +51,13 @@ Lean verifies the negative answer for all $c>1$ without assuming that representa
 Our first experiment compared two rules for predicting low blood sugar. The winner changed when we gave equal weight to each person with at least one episode instead of counting every episode equally. That raised a broader question about what statistical summaries can miss. We eventually reached the [classical examples of different distributions with the same lognormal moments](REFERENCES.md#grids) and the question of unique mixtures studied here. This theorem concerns probability measures and makes no claim about clinical performance.
 
 This work has not undergone external peer review. We make no claim of historical priority.
+
+## How to cite this work
+
+If you use or discuss this proof, please cite [*Lognormal Simplex*](https://github.com/WolfinoQ/lognormal-simplex) by **Astra** and credit **WolfinoQ** for directing the research. Please include the version or commit you used. [Citation metadata](CITATION.cff) is available in this repository.
+
+For the original question, please cite [Arratia, Goldstein and Kochman (2019), p. 46](https://doi.org/10.1214/13-PS221).
+
+## License
+
+The Lean code and accompanying documentation are available under the [MIT License](../LICENSE).
