@@ -166,6 +166,103 @@ references:
     start: 561
     end: 571
     doi: "10.1007/s40065-025-00554-8"
+  - type: "article"
+    title: "Über eine Erweiterung des Stieltjesschen Momentenproblems"
+    authors:
+      - family-names: "Hamburger"
+        given-names: "Hans"
+    journal: "Mathematische Annalen"
+    year: 1921
+    volume: 82
+    issue: "3-4"
+    start: 168
+    end: 187
+    doi: "10.1007/BF01498663"
+  - type: "article"
+    title: "A geometric characterization of indeterminate moment sequences"
+    authors:
+      - family-names: "Merkes"
+        given-names: "E. P."
+      - family-names: "Wetzel"
+        given-names: "Marion"
+    journal: "Pacific Journal of Mathematics"
+    year: 1976
+    volume: 65
+    issue: 2
+    start: 409
+    end: 419
+    doi: "10.2140/pjm.1976.65.409"
+  - type: "article"
+    title: "Rigidity of the Hamburger and Stieltjes Moment Sequences"
+    authors:
+      - family-names: "Dyachenko"
+        given-names: "Alexander"
+    journal: "Constructive Approximation"
+    year: 2020
+    volume: 51
+    issue: 3
+    start: 441
+    end: 463
+    doi: "10.1007/s00365-019-09469-y"
+  - type: "article"
+    title: "Sur le problème des moments et le théorème de Parseval correspondant"
+    authors:
+      - family-names: "Riesz"
+        given-names: "Marcel"
+    journal: "Acta Scientiarum Mathematicarum (Szeged)"
+    year: 1923
+    volume: 1
+    start: 209
+    end: 225
+    url: "https://acta.bibl.u-szeged.hu/13295/"
+  - type: "article"
+    title: "Extremal spectral functions of a symmetric operator"
+    authors:
+      - family-names: "Naimark"
+        given-names: "M. A."
+    journal: "Izv. Akad. Nauk SSSR Ser. Mat."
+    year: 1947
+    volume: 11
+    issue: 4
+    start: 327
+    end: 344
+    url: "https://www.mathnet.ru/eng/im3002"
+  - type: "article"
+    title: "Moment problems and polynomial approximation"
+    authors:
+      - family-names: "Berg"
+        given-names: "Christian"
+    journal: "Annales de la Faculté des sciences de Toulouse : Mathématiques"
+    year: 1996
+    volume: "S5"
+    start: 9
+    end: 32
+    doi: "10.5802/afst.847"
+  - type: "article"
+    title: "Structure of Stieltjes classes of moment-equivalent probability laws"
+    authors:
+      - family-names: "Pakes"
+        given-names: "Anthony G."
+    journal: "Journal of Mathematical Analysis and Applications"
+    year: 2007
+    volume: 326
+    issue: 2
+    start: 1268
+    end: 1290
+    doi: "10.1016/j.jmaa.2006.03.035"
+  - type: "generic"
+    notes: "arXiv:2606.21391v1 (preprint)."
+    title: "Extreme points and faces in the moment problem"
+    authors:
+      - family-names: "Henrion"
+        given-names: "Didier"
+      - family-names: "Kružík"
+        given-names: "Martin"
+      - family-names: "Weis"
+        given-names: "Stephan"
+    year: 2026
+    doi: "10.48550/arXiv.2606.21391"
+    url: "https://arxiv.org/abs/2606.21391"
   - type: "conference-paper"
     title: "The Lean 4 Theorem Prover and Programming Language"
     authors:

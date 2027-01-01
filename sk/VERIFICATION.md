@@ -78,7 +78,7 @@ Písomná lema 3 pracuje s normalizovanými mierami a všeobecným $z$. Lean pou
 
 ## Ako Lean dokazuje šiestu časť
 
-[Písomný dôkaz](PROOF.md#general) používa tri N-extrémne riešenia. Formálny dôkaz dospieva k tomu istému záveru tak, že zostrojí tri miery a ich príspevky oddelí postupnosťou spojitých testovacích funkcií. Nepotrebuje pritom vetu o parametrizácii. Nasleduje prehľad argumentu.
+[Písomný dôkaz](PROOF.md#general) používa tri N-extrémne riešenia. Formálny dôkaz dospieva k tomu istému záveru tak, že zostrojí tri miery a ich príspevky oddelí postupnosťou spojitých testovacích funkcií. Nepotrebuje pritom vetu o parametrizácii. Pozri aj [súvisiace staršie výsledky](REFERENCES.md#prior6).
 
 **1. Existencia reprezentácií.** Nech $L$ priraďuje polynómu jeho integrál spoločný pre všetky riešenia. Moduly [Positive](LognormalSimplex/Positive.lean) a [MomentSpace](LognormalSimplex/MomentSpace.lean) ukazujú, že limitné hodnoty integrálov ohraničených spojitých funkcií možno realizovať pravdepodobnostnou mierou, ktorá zachová všetky predpísané momenty. Tým získame kompaktnosť v slabej topológii. [MaximalLaw](LognormalSimplex/MaximalLaw.lean) vyberie reprezentujúcu mieru maximálnu vzhľadom na integrály spojitých konvexných funkcií. Druhé mocniny funkcií zo spočítateľnej oddeľujúcej rodiny odhalia netriviálne rozklady. Z maximality vyplýva, že množina bodov s prírastkom aspoň o dané kladné číslo má mieru nula. [Mixing](LognormalSimplex/Mixing.lean) potom dáva pravdepodobnosť na krajných bodoch. [MomentRefinement](LognormalSimplex/MomentRefinement.lean) dokazuje, že jednoznačnosť pre každé riešenie by si vynútila spoločné zjemnenie z § 2.
 
@@ -100,6 +100,16 @@ a_i=\sup_p\left(2\int Yp\,d\nu_i-L(p^2)\right),
 
 Rozdiel medzi supremom a hodnotou pre daný polynóm je integrál $(Yp-1)^2$ vzhľadom na $`\nu_i`$. Moduly [InverseLaws](LognormalSimplex/InverseLaws.lean) a [Approximation](LognormalSimplex/Approximation.lean) dávajú postupnosti polynómov $`p_n,q_n`$, ktorými sa blížime k supremu pre $b,c$. Ich priemery robia to isté pre $m$. Položme $`Q_n=p_n-q_n`$ a $`H_n=YQ_n`$. Potom $`L(Q_n)`$ konverguje k $b-c$, $`L(H_n)`$ k nule a $`L(Q_n^2)`$ ostáva ohraničené.
 
+**Porovnanie s klasickou konštrukciou.** V premennej $Y$ sme na začiatok danej postupnosti pridali momenty $`a_i`$ a $i$. Integrál tej istej druhej mocniny dáva dolnú hranicu hmotnosti pre každé rozšírenie na celej reálnej osi. Naša konštrukcia ju dosahuje aj pre parametre zvolené na polpriamke. Posunutá Hamburgerova úloha je v oboch prípadoch neurčitá, lebo dve rôzne pôvodné riešenia ostanú rôzne aj po posune. Nech $`P_j`$ sú ortonormálne polynómy pre predpísané momenty v premennej $Y$. Rozviňme $p$ v tejto báze. Po doplnení na štvorec pri každom koeficiente a prechode k supremu cez všetky stupne dostaneme
+
+```math
+r_{ij}=\int Y P_j(Y)\,d\nu_i
+=iP_j(0)+L\left(\frac{P_j(Y)-P_j(0)}{Y}\right),\qquad
+a_i=\sum_{j\ge0}r_{ij}^2.
+```
+
+Podiel je polynóm. Súčet sa rovná dolnej hranici vo vzťahu (5) v preprinte pri $`c_{-1}=i`$. Z prípadu rovnosti v [Dyachenkovej leme 12](REFERENCES.md#prior6) pre posunutú Hamburgerovu úlohu preto vyplýva, že po spätnom posune sú získané $`\mu_i`$ N-extrémne riešenia. Ide o dodatočné pozorovanie o konštrukcii. Lean túto vlastnosť nepredpokladá ani nedokazuje.
+
 **4. Spor medzi limitami.** Šírku zvolíme ešte pred prechodom k limite. Odhad druhých momentov rozdielov dáva jednu voľbu platnú pre všetky indexy.
 
 ```math
@@ -108,9 +118,16 @@ a_m+L(Q_n^2)\le R=a_m+4(2+a_b+a_c),\qquad
 w=\frac{Y}{Y^2+\varepsilon^2}.
 ```
 
-Z odhadu $`|\int w\,d\mu_i-i|\le\varepsilon a_i`$ vyplýva, že $w$ má vzhľadom na $`\mu_b`$ a $`\mu_c`$ rôzne stredné hodnoty. Vďaka tomu má sústava dvoch lineárnych rovníc v module [Rational](LognormalSimplex/Rational.lean) jediné riešenie. Určuje dve ohraničené racionálne funkcie s tým istým menovateľom ako $w$. Spolu s funkciou $w$ pri strednom riešení určujú zmeny, ktorých súhrnný integrál voči ľubovoľnému polynómu je nulový. Násobky menovateľa sa vyrušia automaticky, takže stačí zosúladiť konštantný a lineárny člen.
+Z odhadu $`|\int w\,d\mu_i-i|\le\varepsilon a_i`$ vyplýva, že $w$ má vzhľadom na $`\mu_b`$ a $`\mu_c`$ rôzne stredné hodnoty. V module [Rational](LognormalSimplex/Rational.lean) hľadáme dva reálne koeficienty $A,d$ v nasledujúcej rodine funkcií.
 
-Označme tieto funkcie $`w_m=w,w_b,w_c`$. Nech $K$ je spoločná horná hranica ich absolútnych hodnôt. Vytvorme dve nezáporné miery a porovnajme ich súčet s pôvodným rozkladom.
+```math
+v=\frac{1}{Y^2+\varepsilon^2},\qquad
+w_m=w,\quad w_b=A w+d v,\quad w_c=-(1+A)w-d v.
+```
+
+Pri násobkoch menovateľa sa príspevky vyrušia, lebo všetky tri miery majú rovnaké polynomiálne momenty. Ostáva zosúladiť konštantný a lineárny člen ako pri [Rieszovom delení](REFERENCES.md#prior6). Označme $u$ rozdiel stredných hodnôt funkcie $w$ vzhľadom na $`\mu_b`$ a $`\mu_c`$. Rovnaký rozdiel pre $v$ označme $z$. Sústava dvoch rovníc pre $A,d$ má determinant $`u^2+\varepsilon^2 z^2>0`$, keďže $u\ne 0$. V tejto rodine sú preto koeficienty jednoznačné. Lema `solve_two` dokazuje existenciu, ktorá tu stačí. Výsledné zmeny sa vyrušia v integráli každého polynómu.
+
+Nech $K$ je spoločná horná hranica ich absolútnych hodnôt. Vytvorme dve nezáporné miery a porovnajme ich súčet s pôvodným rozkladom.
 
 ```math
 u_{\pm}=\sum_{i\in\{m,b,c\}}(K\pm w_i)\mu_i,

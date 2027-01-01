@@ -78,7 +78,7 @@ Lemma 3 in the written proof uses normalized measures and a general $z$. Lean wo
 
 ## How Lean proves Section 6
 
-The [written proof](PROOF.md#general) uses three N-extremal solutions. The formal proof reaches the same conclusion by constructing three measures and separating their contributions with a sequence of continuous tests. It requires no parametrization theorem. This is a guide to that argument.
+The [written proof](PROOF.md#general) uses three N-extremal solutions. The formal proof reaches the same conclusion by constructing three measures and separating their contributions with a sequence of continuous tests. It requires no parametrization theorem. See [earlier results related to this argument](REFERENCES.md#prior6).
 
 **1. Establish existence.** Let $L$ be the common integral on polynomials. [Positive](LognormalSimplex/Positive.lean) and [MomentSpace](LognormalSimplex/MomentSpace.lean) show that a limit of the integrals of bounded continuous functions can be realized by a probability measure retaining all the prescribed moments. This gives weak compactness. [MaximalLaw](LognormalSimplex/MaximalLaw.lean) chooses a representing law maximal for the order given by integrals of continuous convex tests. The squares of a countable separating family detect nontrivial splits. Maximality forces each set with a fixed positive gain to have measure zero. [Mixing](LognormalSimplex/Mixing.lean) then gives a probability on the extreme boundary. [MomentRefinement](LognormalSimplex/MomentRefinement.lean) proves that uniqueness for every solution would force the common refinement of § 2.
 
@@ -100,6 +100,16 @@ a_i=\sup_p\left(2\int Yp\,d\nu_i-L(p^2)\right),
 
 The gap from the supremum equals the integral of $(Yp-1)^2$ against $`\nu_i`$. [InverseLaws](LognormalSimplex/InverseLaws.lean) and [Approximation](LognormalSimplex/Approximation.lean) give near maximizers $`p_n,q_n`$ for $b,c$ whose averages work for $m$. Put $`Q_n=p_n-q_n`$ and $`H_n=YQ_n`$. Then $`L(Q_n)`$ tends to $b-c$, $`L(H_n)`$ tends to zero and $`L(Q_n^2)`$ stays bounded.
 
+**Comparison with the classical construction.** In the variable $Y$, the first two moments $`a_i`$ and $i$ precede the prescribed sequence. Integrating the same square gives a lower bound on mass for every extension on the whole line. Our construction attains it even for the parameters chosen on the half-line. The translated Hamburger problem is indeterminate in both cases because translation preserves the two distinct original solutions. Let $`P_j`$ be the orthonormal polynomials for the prescribed moments in $Y$. Completing the square in each coefficient of $p$ and taking the supremum over degrees gives
+
+```math
+r_{ij}=\int Y P_j(Y)\,d\nu_i
+=iP_j(0)+L\left(\frac{P_j(Y)-P_j(0)}{Y}\right),\qquad
+a_i=\sum_{j\ge0}r_{ij}^2.
+```
+
+The quotient is a polynomial. The sum is precisely the bound in equation (5) of the preprint for $`c_{-1}=i`$. Thus the equality case of [Dyachenko's Lemma 12](REFERENCES.md#prior6) for the translated Hamburger problem identifies the resulting $`\mu_i`$ as N-extremal solutions after translation back. This identification is an observation about the construction. Lean does not assume or prove it.
+
 **4. Force incompatible limits.** Fix the width before taking any limit. The bound on the second moments of the differences gives a single choice that works for every index.
 
 ```math
@@ -108,9 +118,16 @@ a_m+L(Q_n^2)\le R=a_m+4(2+a_b+a_c),\qquad
 w=\frac{Y}{Y^2+\varepsilon^2}.
 ```
 
-The estimate $`|\int w\,d\mu_i-i|\le\varepsilon a_i`$ ensures that $w$ has different means under $`\mu_b`$ and $`\mu_c`$. The two linear equations in [Rational](LognormalSimplex/Rational.lean) therefore have a unique solution. They determine two bounded rational functions with the same denominator as $w$. Together with $w$ on the middle solution, they give perturbations whose total integral against every polynomial vanishes. Multiples of the denominator cancel automatically, leaving just the constant and linear terms to match.
+The estimate $`|\int w\,d\mu_i-i|\le\varepsilon a_i`$ ensures that $w$ has different means under $`\mu_b`$ and $`\mu_c`$. In [Rational](LognormalSimplex/Rational.lean) we look for two real coefficients $A,d$ in the following family.
 
-Denote these functions by $`w_m=w,w_b,w_c`$. With $K$ bounding all three absolute values, form the two nonnegative measures and compare their sum with the original split.
+```math
+v=\frac{1}{Y^2+\varepsilon^2},\qquad
+w_m=w,\quad w_b=A w+d v,\quad w_c=-(1+A)w-d v.
+```
+
+For multiples of the denominator, the contributions cancel because all three measures have the same polynomial moments. It remains to match the constant and linear terms, as in [Riesz's division argument](REFERENCES.md#prior6). Let $u$ be the difference between the means of $w$ under $`\mu_b`$ and $`\mu_c`$. Denote the corresponding difference for $v$ by $z$. The two equations for $A,d$ have determinant $`u^2+\varepsilon^2 z^2>0`$ since $u\ne 0$. Thus the coefficients are unique in this family. The lemma `solve_two` proves the existence needed here. The resulting changes cancel in every polynomial integral.
+
+With $K$ bounding all three absolute values, form the two nonnegative measures and compare their sum with the original split.
 
 ```math
 u_{\pm}=\sum_{i\in\{m,b,c\}}(K\pm w_i)\mu_i,

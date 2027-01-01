@@ -95,6 +95,31 @@ Pri odvodení zjemnenia v § 2 používame štandardnú Radonovu–Nikodýmovu v
 
 Tieto výsledky používa písomný dôkaz v § 6. [Dôkaz v Leane](VERIFICATION.md#section6) postupuje inou cestou. Pre lognormálny prípad v § 4 sa všetky tri miery a ich momenty počítajú priamo.
 
+<a id="prior6"></a>
+
+### Staršie výsledky súvisiace s priamym dôkazom v § 6
+
+[Priamy dôkaz](VERIFICATION.md#section6) sa zaobíde bez vety o parametrizácii. Viaceré kroky majú klasické predlohy. Nasledujúce zdroje slúžia na porovnanie postupov a do viet v Leane nepridávajú žiadne predpoklady.
+
+**Doplnenie dvoch členov na začiatok momentovej postupnosti**
+
+* **Hans Hamburger** (1921). [*Über eine Erweiterung des Stieltjesschen Momentenproblems*](https://doi.org/10.1007/BF01498663). *Mathematische Annalen* **82** (3–4), 168–187. V [§ 19, pomocnej vete 9, s. 179–183](https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0082/LOG_0024.pdf#page=13) vedie delenie druhou mocninou premennej ku kvadratickému vzťahu medzi doplnenými momentmi. Na s. 182 majú dve rôzne miery rovnaké momenty. Tu skúmame, či má *tá istá miera* rôzne reprezentácie na množine krajných bodov.
+* **E. P. Merkes a Marion Wetzel** (1976). [*A geometric characterization of indeterminate moment sequences*](https://doi.org/10.2140/pjm.1976.65.409). *Pacific Journal of Mathematics* **65** (2), 409–419. [Vzťah (10) na s. 412 a výklad na s. 412–414](https://msp.org/pjm/1976/65-2/pjm-v65-n2-p14-s.pdf#page=5) opisujú parabolickú dolnú hranicu pre prvé dva momenty pri pevne zvolených ostatných momentoch.
+* **Alexander Dyachenko** (2020). [*Rigidity of the Hamburger and Stieltjes Moment Sequences*](https://doi.org/10.1007/s00365-019-09469-y). *Constructive Approximation* **51** (3), 441–463. [Lema 12, vzťah (5) a vzťah (10) v dôkaze, s. 5–8 preprintu z roku 2017](https://arxiv.org/pdf/1712.00650v1#page=5) určujú najmenšiu hmotnosť aj N-extrémne riešenie, ktoré vznikne vynásobením minimalizujúcej miery druhou mocninou premennej. V kroku 3 dosiahneme túto hranicu maximalizáciou cez polynómy.
+
+**Vyváženie zmien mier**
+
+* **Marcel Riesz** (1923). [*Sur le problème des moments et le théorème de Parseval correspondant*](https://acta.bibl.u-szeged.hu/13295/). *Acta Scientiarum Mathematicarum (Szeged)* **1**, 209–225. V [§ 16, s. 222, (14)–(16′)](https://acta.bibl.u-szeged.hu/13295/1/math_001_209-225.pdf#page=14) porovnáva dve miery s rovnakými momentmi. Aby sa po delení kvadratickým polynómom s nereálnymi koreňmi opäť zhodovali všetky momenty, stačí overiť zhodu pre konštantný a lineárny člen. V kroku 4 používame tento postup pri troch mierach.
+* **M. A. Naimark** (1947). [*Extremal spectral functions of a symmetric operator*](https://www.mathnet.ru/eng/im3002). *Izv. Akad. Nauk SSSR Ser. Mat.* **11** (4), 327–344. [Veta 4, s. 342–343](https://www.mathnet.ru/php/getFT.phtml?jrnid=im&paperid=3002&what=fullt&option_lang=eng#page=16) charakterizuje krajné body hustotou polynómov v $L^1$. Poznámka pod čiarou na s. 342 pripisuje druhý dôkaz **I. M. Gelfandovi**. Anglické zhrnutie na s. 344 používa podobu mena *Neumark* a odkazuje na kratší text z roku 1946.
+* **Christian Berg** (1996). [*Moment problems and polynomial approximation*](https://doi.org/10.5802/afst.847). *Annales de la Faculté des sciences de Toulouse : Mathématiques* **S5**, 9–32. [Veta 3.1, s. 18](https://www.numdam.org/item/AFST_1996_6_S5__9_0.pdf#page=11) uvádza Gelfandov dôkaz pomocou ohraničenej funkcie, ktorej integrál proti každému polynómu je nulový.
+* **Anthony G. Pakes** (2007). [*Structure of Stieltjes classes of moment-equivalent probability laws*](https://doi.org/10.1016/j.jmaa.2006.03.035). *Journal of Mathematical Analysis and Applications* **326** (2), 1268–1290. V [§ 2, vetách 2.2–2.3, s. 1271–1272](https://www.sciencedirect.com/science/article/pii/S0022247X06002873) ukazuje, že pri neurčitej úlohe je riešenie stredom Stieltjesovej triedy práve vtedy, keď nie je krajným bodom. Veta 2.3 skúma zmesi členov jednej takejto triedy. Konce úsečky nemusia byť krajnými bodmi celej množiny riešení.
+
+**Steny množiny riešení**
+
+* **Didier Henrion, Martin Kružík a Stephan Weis** (2026). [*Extreme points and faces in the moment problem*](https://doi.org/10.48550/arXiv.2606.21391). Preprint arXiv:2606.21391v1. [Definícia 3.1 a lema 3.7 (1), s. 5–6](https://arxiv.org/pdf/2606.21391#page=5) dávajú užitočný test. V simplexe musí byť konvexný obal ľubovoľných troch krajných bodov stenou. Túto vlastnosť (v článku *3-neighborly*) by vyvrátila úsečka v množine riešení so stredom v danom trojuholníku a koncami mimo neho. [Diskusia o spočítateľne mnohých momentoch na s. 15](https://arxiv.org/pdf/2606.21391#page=15) sa týka kritéria pre jednotlivé krajné body.
+
+**Rozsah porovnania.** Priamy dôkaz spája súčasnú polynomiálnu aproximáciu pre tri parametre, ohraničené racionálne zmeny mier a spojité testovacie funkcie. V preskúmaných prácach sme nenašli skorší dôkaz, ktorý by takto vylúčil spoločné zjemnenie v oboch momentových úlohách. Toto zistenie nedokazuje prvenstvo postupu ani vety.
+
 ## Formálne overenie a softvér
 
 * **Leonardo de Moura a Sebastian Ullrich** (2021). [*The Lean 4 Theorem Prover and Programming Language*](https://doi.org/10.1007/978-3-030-79876-5_37). *Automated Deduction – CADE 28*, LNCS **12699**, 625–635. Použitá verzia je [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0).
