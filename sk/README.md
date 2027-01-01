@@ -9,9 +9,11 @@
 
 ## Má každé rozdelenie jediný recept?
 
-Predstavte si stred úsečky. Z jej dvoch koncových bodov ho dostanete jediným spôsobom, s rovnakou váhou na každom konci. V štvorci sa dá stred namiešať z protiľahlých vrcholov dvoma spôsobmi, po jednej aj po druhej uhlopriečke.
+Stred úsečky má jediný recept. Každému koncovému bodu musíme dať polovičnú váhu. Stred štvorca má viac receptov. Stačí spriemerovať dva protiľahlé vrcholy na jednej alebo na druhej uhlopriečke.
 
-V našej otázke sú bodmi pravdepodobnostné rozdelenia. Viaceré rozdelenia môžu mať zhodné všetky momenty, teda priemery mocnín $1,x,x^2,\ldots$. **Ak si vyberieme jedno konkrétne rozdelenie, dá sa z neho jednoznačne zistiť, z ktorých krajných rozdelení a v akom pomere je namiešané?** Za krajné považujeme rozdelenia, ktoré už nemožno vyjadriť ako netriviálnu zmes dvoch rôznych rozdelení z tej istej množiny.
+V našej úlohe sú bodmi pravdepodobnostné rozdelenia. Dve rôzne rozdelenia sa môžu zhodovať vo všetkých momentoch, teda v priemeroch mocnín $1,x,x^2,\ldots$. Rozdelenie je *krajné*, ak ho nemožno vyjadriť ako netriviálnu zmes dvoch rôznych rozdelení z tej istej množiny.
+
+**Ak poznáme jedno konkrétne rozdelenie, vieme jednoznačne určiť, z ktorých krajných rozdelení a v akom pomere je namiešané?**
 
 Pre lognormálne momenty túto otázku položili **Richard Arratia, Larry Goldstein a Fred Kochman** v článku [*Size bias for one and all* (2019), s. 46](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=46). Jednoznačnosť dokázali pre menšiu triedu $U_c$ a otvorenú nechali otázku pre celú triedu $V_c$.
 
@@ -24,13 +26,13 @@ Pre $c>1$ označme $V_c$ množinu všetkých pravdepodobnostných mier na $[0,\i
 \qquad (n=0,1,2,\ldots).
 ```
 
-**Pre každé $c>1$ je odpoveď záporná. Množina $V_c$ nie je Choquetov simplex.** Existuje v nej rozdelenie, ktoré možno vyjadriť ako zmes krajných bodov aspoň toľkými spôsobmi, koľko je reálnych čísel v intervale $[0,1]$. Zmes môže mať aj nekonečne veľa zložiek.
+**Pre každé $c>1$ je odpoveď záporná. Množina $V_c$ nie je Choquetov simplex.** [Jedno konkrétne rozdelenie](PROOF.md#equal-weights) z tejto množiny možno vyjadriť ako zmes krajných bodov aspoň toľkými spôsobmi, koľko je reálnych čísel v intervale $[0,1]$. Zmes môže mať aj nekonečne veľa zložiek.
 
 ### Kde vzniká rozpor
 
 1. Na troch disjunktných geometrických mriežkach vezmeme klasické rozdelenia **Chiharu a Leipnika**. Majú rovnaké momenty.
 2. Funkciou $1/(1+x)$ upravíme ich váhy. Zmeny sa pri každom momente navzájom vyrušia. Dostaneme dva rozklady tej istej miery.
-3. Keby bol recept pre každé rozdelenie jednoznačný, oba rozklady by sa museli dať spojiť do jednej tabuľky so štyrmi políčkami. V jednom políčku si už prvé dva momenty odporujú.
+3. Keby bol recept pre každé rozdelenie jednoznačný, oba rozklady by sa museli dať spojiť do [tabuľky so štyrmi políčkami](PROOF.md#refinement). V jednom políčku si už podmienky pre prvé dva momenty odporujú.
 
 Pri $c=4$ je prvý moment $2$ a druhý $16$. Priemer funkcie $1/(1+x)$ na jednej mriežke by potom musel byť súčasne $1/(2+1)=1/3$ aj $2/(16+2)=1/9$. [Dôkaz vysvetľuje, odkiaľ obe podmienky pochádzajú](PROOF.md#cell) a prečo sa vylučujú pri každom $c>1$.
 
@@ -50,7 +52,7 @@ Pri $c=4$ je prvý moment $2$ a druhý $16$. Priemer funkcie $1/(1+x)$ na jednej
 | Ako zopakovať strojovú kontrolu? | [Postup a rozsah overenia](VERIFICATION.md) |
 | Čo pochádza zo starších prác? | [Komentovaná literatúra a autorské podiely](REFERENCES.md) |
 
-Lean dokazuje všeobecný výsledok pre obe oblasti vrátane existencie reprezentácií. [Formálny dôkaz šiestej časti](VERIFICATION.md#section6) dáva aj existenciu potrebnú vo vete `lognormal_multiplicity` pre každé $c>1$. [Konkrétny príklad v piatej časti](PROOF.md#example) má písomný dôkaz. Lean dokazuje existenciu takej miery bez určenia, či ide práve o tento príklad.
+**Rozsah dôkazu v Leane.** [Priamy dôkaz šiestej časti](VERIFICATION.md#section6) ukazuje, že v oboch úlohách má každé riešenie reprezentáciu na krajných bodoch. Pre každé $c>1$ veta `lognormal_multiplicity` dokazuje, že niektorá miera má aspoň kontinuum reprezentácií. [Písomný dôkaz v piatej časti](PROOF.md#example) jednu takú mieru uvádza explicitne. Tento konkrétny príklad sme v Leane neformalizovali.
 
 ## Ako sme sa k otázke dostali
 

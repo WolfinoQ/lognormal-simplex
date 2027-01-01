@@ -32,7 +32,9 @@ A point $\nu$ of a convex set $K$ is **extreme** if every identity $\nu=t\mu+(1-
 
 For a compact metrizable convex set, the requirement that every point have exactly one such representation characterizes a Choquet simplex. [Choquet and Meyer](REFERENCES.md#choquet) also give a formulation in terms of the order on the cone. We show directly that both conditions fail.
 
-**Theorem.** For every $c>1$, the set $V_c$ is not a Choquet simplex. In fact, a stronger assertion holds. Let $A$ be any measurable space and let $\nu_a\in V_c$ for $a\in A$. Suppose that $a\mapsto\nu_a(B)$ is measurable for each Borel set $B$. Then for some $\mu\in V_c$ the following equation for a probability measure on $A$ has either no solution or at least two distinct solutions. We write $\rho$ for the unknown measure.
+**Theorem.** For every $c>1$, the set $V_c$ is not a Choquet simplex.
+
+More generally, let $A$ be any measurable space and let $\nu_a\in V_c$ for $a\in A$. Suppose that $a\mapsto\nu_a(B)$ is measurable for each Borel set $B$. Then there is a measure $\mu\in V_c$ for which the following equation has either no solution or at least two distinct solutions among probability measures on $A$. The unknown measure is $\rho$.
 
 ```math
 \mu(B)=\int_A \nu_a(B)\,d\rho(a)
@@ -41,6 +43,8 @@ For a compact metrizable convex set, the requirement that every point have exact
 ```
 
 It suffices to construct two decompositions of the same finite measure with no common refinement in the moment cone. We first show why the existence of exactly one representation in (2) for every measure would guarantee such a refinement.
+
+<a id="refinement"></a>
 
 ## 2. What a unique decomposition would imply
 
@@ -221,6 +225,8 @@ To check closedness, suppose $\mu_j\in K$ converge weakly to $\mu$. For a given 
 Multiply $x^n$ by a continuous function taking values in $[0,1]$, equal to one on $[-R,R]$ and zero outside $[-2R,2R]$. The integrals of the product converge by weak convergence. Letting $R$ tend to infinity in the preceding estimate gives $`\int x^n\,d\mu=m_n`$. Since $E$ is a Polish space, the weak topology on $\mathcal P(E)$ is metrizable and sequential closedness suffices.
 
 Integration against bounded continuous functions embeds $K$ affinely and homeomorphically into a product of real lines. [Choquet's existence theorem, in the form of Choquet and Meyer's Corollary 14](REFERENCES.md#choquet), therefore gives a representation of each point on $`\mathrm{ext}K`$. For moment problems, see also [von Weizsäcker and Winkler, Corollary 3](REFERENCES.md#ww).
+
+<a id="equal-weights"></a>
 
 ### A specific example
 

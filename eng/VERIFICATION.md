@@ -2,21 +2,29 @@
 
 [Lognormal Simplex](../README.md) · [Slovenčina](../sk/VERIFICATION.md) · **English**
 
-[Overview](README.md) · [Written proof](PROOF.md) · [Exact statement](LognormalSimplex.lean) · [Credits](REFERENCES.md)
+[Overview](README.md) · [Written proof](PROOF.md) · [Theorem statements](LognormalSimplex.lean) · [Direct proof of Section 6](#section6) · [References and credits](REFERENCES.md)
 
 ## Reproducing the verification
 
-Download and extract the source ZIP or clone the repository. You need Git even when starting from a ZIP, because Lake fetches the dependencies using Git. Install the Lean version manager [Elan](https://lean-lang.org/install/). With Git, `curl` and `tar` on your path, enter the English directory from the repository root with `cd eng`. Run the following commands in the directory containing `lean-toolchain`. The first run needs internet access and several gigabytes of free disk space. Elan selects the Lean release specified by the project. Python and a virtual environment are unnecessary. Keep the supplied [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json) unchanged.
+Clone the repository or extract the source ZIP. Run the checks in **one** edition. The English instructions below assume you start in the repository root.
 
-**1. Prepare the library.** For this version, five Mathlib modules and their dependencies cover all 21 direct imports of the project.
+* **Tools.** Install [Elan](https://lean-lang.org/install/) and make sure `git`, `curl` and `tar` are available in your terminal. Lake needs Git even if you downloaded a ZIP. You do not need Python or a virtual environment.
+* **First run.** Allow several gigabytes of free disk space and an internet connection to download Lean and the dependencies.
+* **Working directory.** Run `cd eng`. Keep [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json) unchanged. They select Lean 4.24.0 and the dependency revisions.
+
+### 1. Prepare Mathlib
+
+If the matching version of Mathlib is already built in this edition, go to step 2. Otherwise, run the following command. The five modules and their dependencies cover all 21 direct Mathlib imports.
 
 ~~~sh
 lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real Mathlib.MeasureTheory.Measure.FiniteMeasureExt Mathlib.MeasureTheory.Measure.LevyProkhorovMetric Mathlib.MeasureTheory.Measure.Sub
 ~~~
 
-If the matching version of Mathlib is already available in the project, proceed to step 2. The [cache help for this version](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Cache/Main.lean) explains how to select modules. See the [Lean community guide](https://leanprover-community.github.io/install/project.html) for general setup instructions.
+The [cache help for this version](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Cache/Main.lean) explains how to select modules. See the [Lean community guide](https://leanprover-community.github.io/install/project.html) for general setup instructions.
 
-**2. Run the verification from source.** No prior build of Lognormal Simplex is necessary.
+### 2. Verify the proof from source
+
+Run this command in the same directory. The verifier builds Lognormal Simplex itself.
 
 ~~~sh
 lake env lean --run Verify.lean
@@ -53,7 +61,7 @@ The declaration counts include compiler-generated declarations from all 34 proof
 | [`LognormalSimplex.lognormal_multiplicity`](LognormalSimplex.lean) | For every $c>1$, some member of $V_c$ has at least a continuum of distinct representations. The only hypothesis is $c>1$. |
 | [`LognormalSimplex.hamburger`](LognormalSimplex.lean) | Section 6 for probabilities on $\mathbb R$, given any sequence of moments with at least one solution. |
 | [`LognormalSimplex.stieltjes`](LognormalSimplex.lean) | Section 6 for probabilities on $[0,\infty)$ under the same existence hypothesis. Mass at zero is allowed. |
-| [`AGK_family`](LognormalSimplex/WeakBorel.lean) | An arbitrary measurable parameter space and a family in $V_c$ whose evaluations on each Borel set are measurable. |
+| [`AGK_family`](LognormalSimplex/WeakBorel.lean) | No family in $V_c$ with measurable evaluations on every Borel set gives every solution a unique representation, whatever the measurable parameter space. |
 | [`AGK_barycentre`](LognormalSimplex/Barycentre.lean) | The same negative answer when tested against bounded continuous real functions. |
 | [`no_common_maximum`](LognormalSimplex/Dominance.lean) | Some pair of measures in the moment cone has no greatest common lower bound in that cone. |
 | [`AGK_continuum`](LognormalSimplex/Continuum.lean) | **If** every measure has a representation, **then** for some measure there is an injection from $[0,1]$ into the set of its representations. |
@@ -82,7 +90,9 @@ The [written proof](PROOF.md#general) uses three N-extremal solutions. The forma
 
 **1. Establish existence.** Let $L$ be the common integral on polynomials. [Positive](LognormalSimplex/Positive.lean) and [MomentSpace](LognormalSimplex/MomentSpace.lean) show that a limit of the integrals of bounded continuous functions can be realized by a probability measure retaining all the prescribed moments. This gives weak compactness. [MaximalLaw](LognormalSimplex/MaximalLaw.lean) chooses a representing law maximal for the order given by integrals of continuous convex tests. The squares of a countable separating family detect nontrivial splits. Maximality forces each set with a fixed positive gain to have measure zero. [Mixing](LognormalSimplex/Mixing.lean) then gives a probability on the extreme boundary. [MomentRefinement](LognormalSimplex/MomentRefinement.lean) proves that uniqueness for every solution would force the common refinement of § 2.
 
-**2. Construct three solutions.** Write $Y=x-t$. For two distinct parameters $b,c$ and their midpoint $m$, construct finite positive measures $`\nu_i`$ on the given domain such that
+**2. Construct three solutions.** If the solution is unique, it is the only extreme point and has a unique representation. For steps 2–4, assume there are at least two distinct solutions.
+
+Write $Y=x-t$. For two distinct parameters $b,c$ and their midpoint $m$, construct finite positive measures $`\nu_i`$ on the given domain such that
 
 ```math
 \int Y\,d\nu_i=i,\qquad
@@ -100,7 +110,9 @@ a_i=\sup_p\left(2\int Yp\,d\nu_i-L(p^2)\right),
 
 The gap from the supremum equals the integral of $(Yp-1)^2$ against $`\nu_i`$. [InverseLaws](LognormalSimplex/InverseLaws.lean) and [Approximation](LognormalSimplex/Approximation.lean) give near maximizers $`p_n,q_n`$ for $b,c$ whose averages work for $m$. Put $`Q_n=p_n-q_n`$ and $`H_n=YQ_n`$. Then $`L(Q_n)`$ tends to $b-c$, $`L(H_n)`$ tends to zero and $`L(Q_n^2)`$ stays bounded.
 
-**Comparison with the classical construction.** In the variable $Y$, the first two moments $`a_i`$ and $i$ precede the prescribed sequence. Integrating the same square gives a lower bound on mass for every extension on the whole line. Our construction attains it even for the parameters chosen on the half-line. The translated Hamburger problem is indeterminate in both cases because translation preserves the two distinct original solutions. Let $`P_j`$ be the orthonormal polynomials for the prescribed moments in $Y$. Completing the square in each coefficient of $p$ and taking the supremum over degrees gives
+**Comparison with the classical construction.** In the variable $Y$, the zeroth and first moments $`a_i`$ and $i$ precede the prescribed sequence. Integrating the same square gives a lower bound on the mass of every extension on the whole line. Our construction attains it even for the parameters chosen on the half-line.
+
+The translated Hamburger problem is indeterminate in both cases because translation preserves the two distinct original solutions. Let $`P_j`$ be the orthonormal polynomials for the prescribed moments in $Y$. Expand $p$ in this basis, complete the square in each coefficient and take the supremum over all degrees. This gives
 
 ```math
 r_{ij}=\int Y P_j(Y)\,d\nu_i
@@ -108,7 +120,7 @@ r_{ij}=\int Y P_j(Y)\,d\nu_i
 a_i=\sum_{j\ge0}r_{ij}^2.
 ```
 
-The quotient is a polynomial. The sum is precisely the bound in equation (5) of the preprint for $`c_{-1}=i`$. Thus the equality case of [Dyachenko's Lemma 12](REFERENCES.md#prior6) for the translated Hamburger problem identifies the resulting $`\mu_i`$ as N-extremal solutions after translation back. This identification is an observation about the construction. Lean does not assume or prove it.
+The quotient is a polynomial. For $`c_{-1}=i`$ the sum equals the bound in [Dyachenko’s preprint, Lemma 12, equation (5)](https://arxiv.org/pdf/1712.00650v1#page=5). The equality case applied to the translated Hamburger problem shows that the resulting $`\mu_i`$ are N-extremal solutions after translation back. This [connection to earlier work](REFERENCES.md#prior6) is a separate observation. Lean neither assumes nor proves N-extremality here.
 
 **4. Force incompatible limits.** Fix the width before taking any limit. The bound on the second moments of the differences gives a single choice that works for every index.
 
@@ -125,7 +137,9 @@ v=\frac{1}{Y^2+\varepsilon^2},\qquad
 w_m=w,\quad w_b=A w+d v,\quad w_c=-(1+A)w-d v.
 ```
 
-For multiples of the denominator, the contributions cancel because all three measures have the same polynomial moments. It remains to match the constant and linear terms, as in [Riesz's division argument](REFERENCES.md#prior6). Let $u$ be the difference between the means of $w$ under $`\mu_b`$ and $`\mu_c`$. Denote the corresponding difference for $v$ by $z$. The two equations for $A,d$ have determinant $`u^2+\varepsilon^2 z^2>0`$ since $u\ne 0$. Thus the coefficients are unique in this family. The lemma `solve_two` proves the existence needed here. The resulting changes cancel in every polynomial integral.
+For multiples of the denominator, the contributions cancel because all three measures have the same polynomial moments. It remains to match the constant and linear terms, as in [Riesz's division argument](REFERENCES.md#balance).
+
+Let $u$ be the difference between the means of $w$ under $`\mu_b`$ and $`\mu_c`$. Denote the corresponding difference for $v$ by $z$. The two equations for $A,d$ have determinant $`u^2+\varepsilon^2 z^2>0`$ since $u\ne 0$. Thus the coefficients are unique in this family. The Lean proof needs only their existence, which `solve_two` establishes. The resulting changes cancel in every polynomial integral.
 
 With $K$ bounding all three absolute values, form the two nonnegative measures and compare their sum with the original split.
 

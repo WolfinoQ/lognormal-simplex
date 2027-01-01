@@ -2,21 +2,29 @@
 
 [Lognormal Simplex](../README.md) · **Slovenčina** · [English](../eng/VERIFICATION.md)
 
-[Úvod](README.md) · [Písomný dôkaz](PROOF.md) · [Presné znenie vety](LognormalSimplex.lean) · [Kredity](REFERENCES.md)
+[Úvod](README.md) · [Písomný dôkaz](PROOF.md) · [Znenia viet](LognormalSimplex.lean) · [Priamy dôkaz šiestej časti](#section6) · [Zdroje a kredity](REFERENCES.md)
 
-## Opakovanie kontroly
+## Ako zopakovať kontrolu
 
-Stiahnite a rozbaľte archív ZIP alebo naklonujte repozitár. Git potrebujete aj pri použití archívu, lebo Lake ho používa na získanie závislostí. Nainštalujte správcu verzií Lean [Elan](https://lean-lang.org/install/). Overte, že z príkazového riadka môžete spustiť Git, `curl` a `tar`. Z koreňa repozitára prejdite do slovenského priečinka príkazom `cd sk`. Nasledujúce príkazy spustite tam, kde je súbor `lean-toolchain`. Pri prvom spustení potrebujete internet a niekoľko gigabajtov voľného miesta. Elan vyberie verziu Leanu určenú projektom. Python ani virtuálne prostredie nepotrebujete. Použite súbory [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) a [lake-manifest.json](lake-manifest.json) v dodanej podobe.
+Naklonujte repozitár alebo rozbaľte archív ZIP. Kontrolu stačí spustiť v **jednom** vydaní. Nasledujúci postup pre slovenskú verziu sa začína v koreni repozitára.
 
-**1. Pripravte knižnicu.** Pre túto verziu postačujú päť modulov Mathlib aj so všetkými ich závislosťami. Zahŕňajú všetkých 21 priamych importov projektu.
+* **Nástroje.** Nainštalujte [Elan](https://lean-lang.org/install/) a overte, že v termináli môžete spustiť `git`, `curl` a `tar`. Lake potrebuje Git aj pri použití archívu ZIP. Python ani virtuálne prostredie nepotrebujete.
+* **Prvé spustenie.** Na stiahnutie Leanu a závislostí potrebujete internetové pripojenie a niekoľko gigabajtov voľného miesta.
+* **Pracovný priečinok.** Spustite `cd sk`. Súbory [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) a [lake-manifest.json](lake-manifest.json) ponechajte bez zmeny. Určujú verziu Leanu 4.24.0 aj presné revízie závislostí.
+
+### 1. Pripravte knižnicu Mathlib
+
+Ak už máte v tomto vydaní skompilovanú príslušnú verziu Mathlib, prejdite na druhý krok. Inak spustite nasledujúci príkaz. Päť modulov a ich závislosti pokrývajú všetkých 21 priamych importov z Mathlib.
 
 ~~~sh
 lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real Mathlib.MeasureTheory.Measure.FiniteMeasureExt Mathlib.MeasureTheory.Measure.LevyProkhorovMetric Mathlib.MeasureTheory.Measure.Sub
 ~~~
 
-Ak už máte v projekte pripravenú zodpovedajúcu verziu Mathlib, môžete prejsť na druhý krok. Podporu výberu modulov opisuje [nápoveda nástroja cache pre túto verziu](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Cache/Main.lean). Všeobecný postup je v [návode komunity Lean](https://leanprover-community.github.io/install/project.html).
+Výber modulov opisuje [nápoveda nástroja cache pre túto verziu](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Cache/Main.lean). Všeobecný postup je v [návode komunity Lean](https://leanprover-community.github.io/install/project.html).
 
-**2. Spustite kontrolu zo zdrojov.** Predchádzajúci preklad projektu Lognormal Simplex sa nevyžaduje.
+### 2. Overte dôkaz zo zdrojových súborov
+
+V tom istom priečinku spustite nasledujúci príkaz. Overovač sám skompiluje projekt Lognormal Simplex.
 
 ~~~sh
 lake env lean --run Verify.lean
@@ -53,7 +61,7 @@ V súbore [LognormalSimplex.lean](LognormalSimplex.lean) je hlavný výrok rozp�
 | [`LognormalSimplex.lognormal_multiplicity`](LognormalSimplex.lean) | Pre každé $c>1$ má niektorá miera vo $V_c$ aspoň kontinuum rôznych reprezentácií. Jediný predpoklad je $c>1$. |
 | [`LognormalSimplex.hamburger`](LognormalSimplex.lean) | Šiesta časť pre pravdepodobnosti na $\mathbb R$ pri ľubovoľnej postupnosti momentov s aspoň jedným riešením. |
 | [`LognormalSimplex.stieltjes`](LognormalSimplex.lean) | Šiesta časť pre pravdepodobnosti na $[0,\infty)$ s rovnakým predpokladom existencie riešenia. Hmotnosť v nule je prípustná. |
-| [`AGK_family`](LognormalSimplex/WeakBorel.lean) | Ľubovoľný merateľný priestor parametrov a rodina vo $V_c$ s merateľným vyhodnotením na každej borelovskej množine. |
+| [`AGK_family`](LognormalSimplex/WeakBorel.lean) | Žiadna rodina vo $V_c$ s merateľným vyhodnotením na každej borelovskej množine nedáva každému riešeniu práve jednu reprezentáciu. Platí to pre ľubovoľný merateľný priestor parametrov. |
 | [`AGK_barycentre`](LognormalSimplex/Barycentre.lean) | Rovnaká záporná odpoveď pri testovaní ohraničenými spojitými reálnymi funkciami. |
 | [`no_common_maximum`](LognormalSimplex/Dominance.lean) | Istá dvojica mier v momentovom kuželi nemá v tomto kuželi najväčšiu spoločnú dolnú hranicu. |
 | [`AGK_continuum`](LognormalSimplex/Continuum.lean) | **Ak** každá miera má reprezentáciu, **potom** pre niektorú mieru existuje injekcia z $[0,1]$ do množiny jej reprezentácií. |
@@ -82,7 +90,9 @@ Písomná lema 3 pracuje s normalizovanými mierami a všeobecným $z$. Lean pou
 
 **1. Existencia reprezentácií.** Nech $L$ priraďuje polynómu jeho integrál spoločný pre všetky riešenia. Moduly [Positive](LognormalSimplex/Positive.lean) a [MomentSpace](LognormalSimplex/MomentSpace.lean) ukazujú, že limitné hodnoty integrálov ohraničených spojitých funkcií možno realizovať pravdepodobnostnou mierou, ktorá zachová všetky predpísané momenty. Tým získame kompaktnosť v slabej topológii. [MaximalLaw](LognormalSimplex/MaximalLaw.lean) vyberie reprezentujúcu mieru maximálnu vzhľadom na integrály spojitých konvexných funkcií. Druhé mocniny funkcií zo spočítateľnej oddeľujúcej rodiny odhalia netriviálne rozklady. Z maximality vyplýva, že množina bodov s prírastkom aspoň o dané kladné číslo má mieru nula. [Mixing](LognormalSimplex/Mixing.lean) potom dáva pravdepodobnosť na krajných bodoch. [MomentRefinement](LognormalSimplex/MomentRefinement.lean) dokazuje, že jednoznačnosť pre každé riešenie by si vynútila spoločné zjemnenie z § 2.
 
-**2. Konštrukcia troch riešení.** Označme $Y=x-t$. Pre dva rôzne parametre $b,c$ a ich stred $m$ zostrojíme na danej oblasti konečné kladné miery $`\nu_i`$ spĺňajúce rovnosti
+**2. Konštrukcia troch riešení.** Ak je riešenie jediné, je jediným krajným bodom a má jedinú reprezentáciu. V krokoch 2 až 4 predpokladáme, že existujú aspoň dve rôzne riešenia.
+
+Označme $Y=x-t$. Pre dva rôzne parametre $b,c$ a ich stred $m$ zostrojíme na danej oblasti konečné kladné miery $`\nu_i`$ spĺňajúce rovnosti
 
 ```math
 \int Y\,d\nu_i=i,\qquad
@@ -100,7 +110,9 @@ a_i=\sup_p\left(2\int Yp\,d\nu_i-L(p^2)\right),
 
 Rozdiel medzi supremom a hodnotou pre daný polynóm je integrál $(Yp-1)^2$ vzhľadom na $`\nu_i`$. Moduly [InverseLaws](LognormalSimplex/InverseLaws.lean) a [Approximation](LognormalSimplex/Approximation.lean) dávajú postupnosti polynómov $`p_n,q_n`$, ktorými sa blížime k supremu pre $b,c$. Ich priemery robia to isté pre $m$. Položme $`Q_n=p_n-q_n`$ a $`H_n=YQ_n`$. Potom $`L(Q_n)`$ konverguje k $b-c$, $`L(H_n)`$ k nule a $`L(Q_n^2)`$ ostáva ohraničené.
 
-**Porovnanie s klasickou konštrukciou.** V premennej $Y$ sme na začiatok danej postupnosti pridali momenty $`a_i`$ a $i$. Integrál tej istej druhej mocniny dáva dolnú hranicu hmotnosti pre každé rozšírenie na celej reálnej osi. Naša konštrukcia ju dosahuje aj pre parametre zvolené na polpriamke. Posunutá Hamburgerova úloha je v oboch prípadoch neurčitá, lebo dve rôzne pôvodné riešenia ostanú rôzne aj po posune. Nech $`P_j`$ sú ortonormálne polynómy pre predpísané momenty v premennej $Y$. Rozviňme $p$ v tejto báze. Po doplnení na štvorec pri každom koeficiente a prechode k supremu cez všetky stupne dostaneme
+**Porovnanie s klasickou konštrukciou.** V premennej $Y$ sme na začiatok danej postupnosti pridali nultý moment $`a_i`$ a prvý moment $i$. Integrál tej istej druhej mocniny dáva dolnú hranicu hmotnosti pre každé rozšírenie na celej reálnej osi. Naša konštrukcia ju dosahuje aj pre parametre zvolené na polpriamke.
+
+Posunutá Hamburgerova úloha je v oboch prípadoch neurčitá, lebo dve rôzne pôvodné riešenia ostanú rôzne aj po posune. Nech $`P_j`$ sú ortonormálne polynómy pre predpísané momenty v premennej $Y$. Rozviňme $p$ v tejto báze. Po doplnení na štvorec pri každom koeficiente a prechode k supremu cez všetky stupne dostaneme
 
 ```math
 r_{ij}=\int Y P_j(Y)\,d\nu_i
@@ -108,7 +120,7 @@ r_{ij}=\int Y P_j(Y)\,d\nu_i
 a_i=\sum_{j\ge0}r_{ij}^2.
 ```
 
-Podiel je polynóm. Súčet sa rovná dolnej hranici vo vzťahu (5) v preprinte pri $`c_{-1}=i`$. Z prípadu rovnosti v [Dyachenkovej leme 12](REFERENCES.md#prior6) pre posunutú Hamburgerovu úlohu preto vyplýva, že po spätnom posune sú získané $`\mu_i`$ N-extrémne riešenia. Ide o dodatočné pozorovanie o konštrukcii. Lean túto vlastnosť nepredpokladá ani nedokazuje.
+Podiel je polynóm. Pri $`c_{-1}=i`$ sa súčet rovná dolnej hranici v [Dyachenkovom preprinte, lema 12, vzťah (5)](https://arxiv.org/pdf/1712.00650v1#page=5). Z prípadu rovnosti pre posunutú Hamburgerovu úlohu vyplýva, že po spätnom posune sú získané $`\mu_i`$ N-extrémne riešenia. Táto [súvislosť so staršími výsledkami](REFERENCES.md#prior6) je samostatným pozorovaním. Lean tu N-extrémnosť nepredpokladá ani nedokazuje.
 
 **4. Spor medzi limitami.** Šírku zvolíme ešte pred prechodom k limite. Odhad druhých momentov rozdielov dáva jednu voľbu platnú pre všetky indexy.
 
@@ -125,7 +137,9 @@ v=\frac{1}{Y^2+\varepsilon^2},\qquad
 w_m=w,\quad w_b=A w+d v,\quad w_c=-(1+A)w-d v.
 ```
 
-Pri násobkoch menovateľa sa príspevky vyrušia, lebo všetky tri miery majú rovnaké polynomiálne momenty. Ostáva zosúladiť konštantný a lineárny člen ako pri [Rieszovom delení](REFERENCES.md#prior6). Označme $u$ rozdiel stredných hodnôt funkcie $w$ vzhľadom na $`\mu_b`$ a $`\mu_c`$. Rovnaký rozdiel pre $v$ označme $z$. Sústava dvoch rovníc pre $A,d$ má determinant $`u^2+\varepsilon^2 z^2>0`$, keďže $u\ne 0$. V tejto rodine sú preto koeficienty jednoznačné. Lema `solve_two` dokazuje existenciu, ktorá tu stačí. Výsledné zmeny sa vyrušia v integráli každého polynómu.
+Pri násobkoch menovateľa sa príspevky vyrušia, lebo všetky tri miery majú rovnaké polynomiálne momenty. Ostáva zosúladiť konštantný a lineárny člen ako pri [Rieszovom delení](REFERENCES.md#balance).
+
+Označme $u$ rozdiel stredných hodnôt funkcie $w$ vzhľadom na $`\mu_b`$ a $`\mu_c`$. Zodpovedajúci rozdiel pre $v$ označme $z$. Sústava dvoch rovníc pre $A,d$ má determinant $`u^2+\varepsilon^2 z^2>0`$, keďže $u\ne 0$. V tejto rodine sú preto koeficienty jednoznačné. Dôkazu v Leane stačí ich existencia, ktorú zaručuje lema `solve_two`. Výsledné zmeny sa vyrušia v integráli každého polynómu.
 
 Nech $K$ je spoločná horná hranica ich absolútnych hodnôt. Vytvorme dve nezáporné miery a porovnajme ich súčet s pôvodným rozkladom.
 

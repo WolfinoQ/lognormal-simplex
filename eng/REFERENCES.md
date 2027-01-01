@@ -20,9 +20,11 @@ We used AI in the research and internal checks. These credits describe the divis
 
 ## What does this work contribute?
 
-[Section 3 of the proof](PROOF.md#lemma3) combines three solutions carried by disjoint sets with the multiplier $1/(x-z)$. Two equations suffice to make the changes cancel in every moment. Yet when we try to find a common refinement, one specific cell fails the constraints on the first two moments. This gives a negative answer for the entire class $V_c$ and a stronger statement for any measurable parametrization. Sections 5 and 6 give written proofs of further consequences.
+[Section 3 of the proof](PROOF.md#lemma3) combines three solutions carried by disjoint sets with the multiplier $1/(x-z)$. Two equations suffice to make the changes cancel in every moment. Yet in any common refinement, [one cell](PROOF.md#cell) would have to meet incompatible constraints on the first two moments. This gives a negative answer for the entire class $V_c$ and a stronger statement for any measurable parametrization.
 
-As of 1 January 2027, we found no earlier explicit answer for the full set $V_c$ in the works we examined, and no general theorem giving that answer by direct specialization. **This literature search does not establish historical priority.** Three questions matter when comparing results. Can two different measures have the same moments? Is a particular measure an extreme point? Can one and the same measure have several representations on the extreme boundary? The main theorem rules out universal uniqueness. Section 5 establishes the existence of multiple representations.
+The [classical examples](#grids) show that different measures can have the same moments. [Section 5](PROOF.md#equal-weights) shows that **one and the same measure** has several representations on the extreme boundary. [Section 6](PROOF.md#general) treats the general Hamburger and Stieltjes problems. We also [compare the direct proof in Lean with earlier arguments](#prior6).
+
+As of 1 January 2027, we found no earlier explicit answer for the full set $V_c$ in the works we examined, and no general theorem giving that answer by direct specialization. **This literature search does not establish historical priority.**
 
 <a id="agk"></a>
 
@@ -97,28 +99,32 @@ The written proof of § 6 uses these results. The [Lean proof](VERIFICATION.md#s
 
 <a id="prior6"></a>
 
-### Earlier results related to the direct proof of § 6
+## Earlier results related to the direct proof of § 6
 
 The [direct proof](VERIFICATION.md#section6) avoids invoking a parametrization theorem. Several steps have classical precedents. The references below compare the arguments and are not additional premises of the Lean theorems.
 
-**Extending the moment sequence by two terms**
+### Extending the moment sequence by two terms
 
 * **Hans Hamburger** (1921). [*Über eine Erweiterung des Stieltjesschen Momentenproblems*](https://doi.org/10.1007/BF01498663). *Mathematische Annalen* **82** (3–4), 168–187. In [§ 19, Hilfssatz 9, pp. 179–183](https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0082/LOG_0024.pdf#page=13), division by the square of the variable gives a quadratic relation between the two added moments. On p. 182 two different measures have the same moments. The issue here is whether the *same measure* has different representations on the extreme boundary.
 * **E. P. Merkes and Marion Wetzel** (1976). [*A geometric characterization of indeterminate moment sequences*](https://doi.org/10.2140/pjm.1976.65.409). *Pacific Journal of Mathematics* **65** (2), 409–419. [Equation (10) on p. 412 and the discussion on pp. 412–414](https://msp.org/pjm/1976/65-2/pjm-v65-n2-p14-s.pdf#page=5) describe the parabolic lower boundary for the first two moments when the remaining moments are fixed.
 * **Alexander Dyachenko** (2020). [*Rigidity of the Hamburger and Stieltjes Moment Sequences*](https://doi.org/10.1007/s00365-019-09469-y). *Constructive Approximation* **51** (3), 441–463. [Lemma 12, (5), and its proof, (10), pp. 5–8 of the 2017 preprint](https://arxiv.org/pdf/1712.00650v1#page=5) identify the minimum mass and the N-extremal solution obtained by multiplying the minimizing measure by the square of the variable. Step 3 reaches this boundary by maximizing over polynomials.
 
-**Balancing the changes of measure**
+<a id="balance"></a>
+
+### Balancing the changes of measure
 
 * **Marcel Riesz** (1923). [*Sur le problème des moments et le théorème de Parseval correspondant*](https://acta.bibl.u-szeged.hu/13295/). *Acta Scientiarum Mathematicarum (Szeged)* **1**, 209–225. [§ 16, p. 222, (14)–(16′)](https://acta.bibl.u-szeged.hu/13295/1/math_001_209-225.pdf#page=14) considers two measures with identical polynomial moments. After division by a quadratic with nonreal roots, it suffices to match the constant and linear terms to recover equality of all moments. Step 4 uses this algebra with three measures.
 * **M. A. Naimark** (1947). [*Extremal spectral functions of a symmetric operator*](https://www.mathnet.ru/eng/im3002). *Izv. Akad. Nauk SSSR Ser. Mat.* **11** (4), 327–344. [Theorem 4, pp. 342–343](https://www.mathnet.ru/php/getFT.phtml?jrnid=im&paperid=3002&what=fullt&option_lang=eng#page=16) characterizes extreme points by polynomial density in $L^1$. The footnote on p. 342 credits the second proof to **I. M. Gelfand**. The English summary on p. 344 uses the spelling *Neumark* and points to a shorter account from 1946.
 * **Christian Berg** (1996). [*Moment problems and polynomial approximation*](https://doi.org/10.5802/afst.847). *Annales de la Faculté des sciences de Toulouse : Mathématiques* **S5**, 9–32. [Theorem 3.1, p. 18](https://www.numdam.org/item/AFST_1996_6_S5__9_0.pdf#page=11) presents Gelfand's proof using a bounded function that integrates to zero against every polynomial.
 * **Anthony G. Pakes** (2007). [*Structure of Stieltjes classes of moment-equivalent probability laws*](https://doi.org/10.1016/j.jmaa.2006.03.035). *Journal of Mathematical Analysis and Applications* **326** (2), 1268–1290. [§ 2, Theorems 2.2–2.3, pp. 1271–1272](https://www.sciencedirect.com/science/article/pii/S0022247X06002873) shows that for an indeterminate problem a solution is the center of a Stieltjes class exactly when it is not extreme. The mixture question in Theorem 2.3 concerns members of one such class. Endpoints of that segment need not be extreme in the full solution set.
 
-**Faces of the solution set**
+### Faces of the solution set
 
 * **Didier Henrion, Martin Kružík and Stephan Weis** (2026). [*Extreme points and faces in the moment problem*](https://doi.org/10.48550/arXiv.2606.21391). Preprint arXiv:2606.21391v1. [Definition 3.1 and Lemma 3.7 (1), pp. 5–6](https://arxiv.org/pdf/2606.21391#page=5) give a useful test. In a simplex the convex hull of any three extreme points must be a face. A segment in the solution set whose midpoint lies in the triangle but whose endpoints lie outside it would disprove this property (3-neighborliness). The [discussion of countably many moments on p. 15](https://arxiv.org/pdf/2606.21391#page=15) concerns a criterion for individual extreme points.
 
-**Scope of the comparison.** We found no earlier proof in the works examined that combines simultaneous polynomial approximation at three parameters, bounded rational perturbations and continuous tests to rule out a common refinement in both moment problems. This finding does not establish priority for the argument or the theorem.
+### Scope of the comparison
+
+We found no earlier proof in the works examined that combines simultaneous polynomial approximation at three parameters, bounded rational perturbations and continuous tests to rule out a common refinement in both moment problems. This finding does not establish priority for the argument or the theorem.
 
 ## Formal verification and software
 

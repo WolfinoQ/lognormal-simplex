@@ -32,7 +32,9 @@ Bod $\nu$ konvexnej množiny $K$ je **krajný**, ak každá rovnosť $\nu=t\mu+(
 
 Pre kompaktnú metrizovateľnú konvexnú množinu je podmienka, že každý bod má práve jednu takú reprezentáciu, charakterizáciou Choquetovho simplexu. [Choquet a Meyer](REFERENCES.md#choquet) dávajú aj formuláciu cez usporiadanie kužeľa. Obe podmienky vyvrátime priamo.
 
-**Veta.** Pre každé $c>1$ množina $V_c$ nie je Choquetov simplex. Platí aj silnejšie tvrdenie. Nech $A$ je ľubovoľný merateľný priestor a $\nu_a\in V_c$ pre $a\in A$. Ak je $a\mapsto\nu_a(B)$ merateľná funkcia pre každú borelovskú množinu $B$, potom existuje $\mu\in V_c$, pre ktorú neplatí, že na $A$ existuje práve jedna pravdepodobnostná miera $\rho$ spĺňajúca
+**Veta.** Pre každé $c>1$ platí, že množina $V_c$ nie je Choquetov simplex.
+
+Platí aj všeobecnejšie tvrdenie. Nech $A$ je ľubovoľný merateľný priestor a $\nu_a\in V_c$ pre $a\in A$. Predpokladajme, že $a\mapsto\nu_a(B)$ je merateľná funkcia pre každú borelovskú množinu $B$. Potom existuje miera $\mu\in V_c$, pre ktorú nasledujúca rovnica nemá medzi pravdepodobnostnými mierami na $A$ žiadne riešenie alebo má aspoň dve rôzne riešenia. Hľadanú mieru označíme $\rho$.
 
 ```math
 \mu(B)=\int_A \nu_a(B)\,d\rho(a)
@@ -41,6 +43,8 @@ Pre kompaktnú metrizovateľnú konvexnú množinu je podmienka, že každý bod
 ```
 
 Na dôkaz stačí zostrojiť dva rozklady tej istej konečnej miery, ktoré nemajú spoločné zjemnenie v momentovom kuželi. Najprv odvodíme, prečo by existencia práve jednej reprezentácie v (2) pre každú mieru zaručila spoločné zjemnenie.
+
+<a id="refinement"></a>
 
 ## 2. Čo by muselo platiť pri jednoznačnom rozklade
 
@@ -221,6 +225,8 @@ Overme uzavretosť. Nech $\mu_j\in K$ slabo konvergujú k $\mu$. Pre daný rád 
 Vynásobme $x^n$ spojitou funkciou s hodnotami v $[0,1]$, rovnou jednej na $[-R,R]$ a nule mimo $[-2R,2R]$. Pre súčin platí slabá konvergencia integrálov. Predchádzajúci odhad po prechode s $R$ do nekonečna dáva $`\int x^n\,d\mu=m_n`$. Keďže $E$ je poľský priestor, slabá topológia na $\mathcal P(E)$ je metrizovateľná a postupnostná uzavretosť stačí.
 
 Integrály ohraničených spojitých funkcií vkladajú $K$ afínne a homeomorfne do súčinu reálnych priamok. [Choquetova veta o existencii v podobe dôsledku 14 u Choqueta a Meyera](REFERENCES.md#choquet) tak dáva reprezentáciu každého bodu na $`\mathrm{ext}K`$. Pre momentové úlohy pozri aj [von Weizsäckera a Winklera, dôsledok 3](REFERENCES.md#ww).
+
+<a id="equal-weights"></a>
 
 ### Konkrétny príklad
 

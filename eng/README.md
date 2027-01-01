@@ -9,9 +9,11 @@
 
 ## Does every distribution have a unique recipe?
 
-Picture the midpoint of a line segment. There is only one way to obtain it from the two endpoints, by giving each endpoint half the weight. Now picture the centre of a square. Two different pairs of opposite corners give the same centre, one pair on each diagonal.
+The midpoint of a line segment has a unique recipe. Each endpoint must contribute half the weight. The centre of a square has several recipes. Averaging the two opposite corners on either diagonal gives the same centre.
 
-Here the points are probability distributions. Different distributions can have exactly the same moments, the averages of the powers $1,x,x^2,\ldots$. **Once we fix one particular distribution, can we recover a unique recipe telling us which extreme distributions to mix and in what proportions?** A distribution is extreme if it cannot be written as a nontrivial mixture of two distinct distributions from the same set.
+Here the points are probability distributions. Different distributions can have exactly the same moments, the averages of the powers $1,x,x^2,\ldots$. A distribution is *extreme* if it cannot be written as a nontrivial mixture of two distinct distributions from the same set.
+
+**Given one particular distribution, can we uniquely determine which extreme distributions were mixed and in what proportions?**
 
 **Richard Arratia, Larry Goldstein and Fred Kochman** asked this question for lognormal moments in [*Size bias for one and all* (2019), p. 46](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=46). They proved uniqueness for a smaller class $U_c$ and left the question open for the full class $V_c$.
 
@@ -24,13 +26,13 @@ For $c>1$, let $V_c$ be the set of all probability measures on $[0,\infty)$ sati
 \qquad (n=0,1,2,\ldots).
 ```
 
-**The answer is no for every $c>1$. The set $V_c$ is not a Choquet simplex.** Some distribution in this set can be expressed as a mixture of extreme points in at least as many ways as there are real numbers in the interval $[0,1]$. A mixture may have infinitely many components.
+**The answer is no for every $c>1$. The set $V_c$ is not a Choquet simplex.** [One specific distribution](PROOF.md#equal-weights) in this set can be expressed as a mixture of extreme points in at least as many ways as there are real numbers in the interval $[0,1]$. A mixture may have infinitely many components.
 
 ### Where the contradiction arises
 
 1. Start with the classical **Chihara–Leipnik distributions** on three disjoint geometric grids. They have the same moments.
 2. Use the function $1/(1+x)$ to adjust their weights. The changes cancel for every moment. This gives two decompositions of the same measure.
-3. If every distribution had a unique recipe, we could combine the two decompositions into a single table with four cells. In one cell, the first two moments already impose incompatible conditions.
+3. If every distribution had a unique recipe, we could combine the two decompositions into a [table with four cells](PROOF.md#refinement). In one cell, the first two moments already impose incompatible conditions.
 
 For $c=4$, the first moment is $2$ and the second is $16$. The average of $1/(1+x)$ on one grid would have to equal both $1/(2+1)=1/3$ and $2/(16+2)=1/9$. [The proof explains where both conditions come from](PROOF.md#cell) and why they conflict for every $c>1$.
 
@@ -50,7 +52,7 @@ For $c=4$, the first moment is $2$ and the second is $16$. The average of $1/(1+
 | How can I repeat the machine verification? | [Instructions and scope](VERIFICATION.md) |
 | Which results come from earlier work? | [Annotated references and contributions](REFERENCES.md) |
 
-Lean proves the general result for both domains, including the existence of representations. The [formal argument for Section 6](VERIFICATION.md#section6) also yields the existence result used in `lognormal_multiplicity` for every $c>1$. The [specific example in Section 5](PROOF.md#example) has a written proof. Lean proves that such a measure exists without identifying it with that example.
+**Scope of the Lean proof.** The [direct argument for Section 6](VERIFICATION.md#section6) proves that every solution has a representation on the extreme boundary in both problems. For every $c>1$, `lognormal_multiplicity` proves that some measure has at least a continuum of representations. The [written proof in Section 5](PROOF.md#example) identifies one such measure explicitly. This specific example has not been formalized.
 
 ## Where the question came from
 

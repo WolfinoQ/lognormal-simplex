@@ -1,8 +1,12 @@
 # Lognormal Simplex
 
+[English overview](eng/README.md) · [Slovak edition](sk/README.md) · [Read the proof](eng/PROOF.md) · [Verify with Lean 4](eng/VERIFICATION.md)
+
 **Does every probability distribution with lognormal moments have a unique representation as a mixture of extreme points?**
 
 **No.** For every $c>1$, the set $V_c$ of probability measures on $[0,\infty)$ with moments $m_n=c^{n^2/2}$ for $n=0,1,2,\ldots$ is not a Choquet simplex.
+
+[The example in Section 5](eng/PROOF.md#equal-weights) averages three explicit discrete distributions. Infinitely many different mixtures of extreme points reproduce **the same distribution**, agreeing on the probability of every event.
 
 Richard Arratia, Larry Goldstein and Fred Kochman asked this question in [*Size bias for one and all*](https://doi.org/10.1214/13-PS221), *Probability Surveys* **16** (2019). See [§ 9, equation (58)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=39) for the moment condition and [page 46](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=46) for the question.
 
@@ -12,17 +16,19 @@ Consider probability measures on the real line (the Hamburger problem) or on the
 
 **The solution set is a Choquet simplex if and only if the moments determine a unique measure.** If there are several solutions, some measure has at least a continuum of distinct representations as a mixture of extreme points.
 
-**Lean 4 verifies both cases**, including existence of representations and an injection from $[0,1]$ when there are multiple solutions. The [written proof in Section 6](eng/PROOF.md#general) uses classical results on N-extremal solutions. The [formal proof](eng/VERIFICATION.md#section6) gives a direct argument using polynomial approximation. See [`hamburger` and `stieltjes`](eng/LognormalSimplex.lean) for the exact statements.
+The [written proof in Section 6](eng/PROOF.md#general) uses classical results on N-extremal solutions. The [direct proof in Lean 4](eng/VERIFICATION.md#section6) uses polynomial approximation. See [how this argument relates to earlier work](eng/REFERENCES.md#prior6).
 
-## Read the proof
+**Lean verifies both cases.** The theorems [`hamburger` and `stieltjes`](eng/LognormalSimplex.lean) establish that every solution has a representation. When there are several solutions, Lean proves that one of them has distinct representations indexed by $[0,1]$. The proof for the specific distribution in Section 5 is written out separately and has not been formalized.
 
-Both editions contain the same mathematical argument and Lean 4 proof. Choose one edition to run the verification.
+## Read and verify
 
-| [English](eng/README.md) | [Slovak](sk/README.md) |
+Both editions contain the same mathematics. Choose either one to run the verifier with Lean 4.24.0. It rechecks all 34 proof modules and compares 30 theorem statements with their expected types.
+
+| English | Slovak |
 |:---|:---|
 | [Explanation and example](eng/README.md) | [Explanation and example](sk/README.md) |
 | [Mathematical proof](eng/PROOF.md) | [Mathematical proof](sk/PROOF.md) |
-| [Formal statement in Lean](eng/LognormalSimplex.lean) | [Formal statement in Lean](sk/LognormalSimplex.lean) |
+| [Theorem statements in Lean](eng/LognormalSimplex.lean) | [Theorem statements in Lean](sk/LognormalSimplex.lean) |
 | [Installation and verification](eng/VERIFICATION.md) | [Installation and verification](sk/VERIFICATION.md) |
 | [References and credits](eng/REFERENCES.md) | [References and credits](sk/REFERENCES.md) |
 | [Citation](eng/CITATION.cff) | [Citation](sk/CITATION.cff) |
@@ -47,7 +53,7 @@ This work has not undergone external peer review. We make no claim of historical
 
 ## Citation
 
-If you use this work, please cite [WolfinoQ/lognormal-simplex](https://github.com/WolfinoQ/lognormal-simplex).
+If you use this work, please cite [WolfinoQ/lognormal-simplex](https://github.com/WolfinoQ/lognormal-simplex). See [CITATION.cff](CITATION.cff) for the citation details.
 
 ## License
 
