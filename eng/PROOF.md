@@ -10,35 +10,35 @@
 
 Let $c>1$ and $m_n=c^{n^2/2}$ for $n=0,1,\ldots$. On $E=[0,\infty)$ consider the set
 
-$$
+```math
 V_c=\left\{\mu\in\mathcal P(E)\ \middle|
 \int_E x^n\,d\mu(x)=m_n\ \text{for every } n\ge 0
 \right\}.
-$$
+```
 
 Here $\mathcal P(E)$ denotes the space of Borel probability measures with the weak topology. The moment orders are nonnegative integers. We take $0^0=1$, allow mass at zero and require all the displayed integrals to be finite.
 
-The name comes from the random variable $X=\exp(\sqrt{\log c}\,Z)$, where $Z$ is standard normal. The identity $\mathbb E[e^{tZ}]=e^{t^2/2}$ gives $\mathbb E[X^n]=c^{n^2/2}$. Section 4 exhibits other distributions in $V_c$ with these same moments.
+The name comes from the random variable $`X=\exp(\sqrt{\log c}\,Z)`$, where $Z$ is standard normal. The identity $\mathbb E[e^{tZ}]=e^{t^2/2}$ gives $\mathbb E[X^n]=c^{n^2/2}$. Section 4 exhibits other distributions in $V_c$ with these same moments.
 
 This is the definition of $V_c$ in [Arratia, Goldstein and Kochman, equation (58)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=39). For the smaller class $U_c$, whose members also satisfy the size-bias equation (65), the authors proved uniqueness of the decomposition in Theorem 9.4. [On p. 46](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=46) they ask whether $V_c$ is also a Choquet simplex.
 
-A point $\nu$ of a convex set $K$ is **extreme** if every identity $\nu=t\mu+(1-t)\eta$ with $\mu,\eta\in K$ and $0<t<1$ forces $\mu=\eta$. We give the set of extreme points $\operatorname{ext} K$ the Borel $\sigma$-algebra of the subspace topology. A representation of $\mu\in K$ is a probability measure $\pi$ on $\operatorname{ext} K$ such that
+A point $\nu$ of a convex set $K$ is **extreme** if every identity $\nu=t\mu+(1-t)\eta$ with $\mu,\eta\in K$ and $0<t<1$ forces $\mu=\eta$. We give the set of extreme points $`\mathrm{ext} K`$ the Borel $\sigma$-algebra of the subspace topology. A representation of $\mu\in K$ is a probability measure $\pi$ on $`\mathrm{ext} K`$ such that
 
-$$
-\mu(B)=\int_{\operatorname{ext} K}\nu(B)\,d\pi(\nu)
+```math
+\mu(B)=\int_{\mathrm{ext} K}\nu(B)\,d\pi(\nu)
 \quad\text{for every Borel set } B\subseteq E.
 \tag{1}
-$$
+```
 
 For a compact metrizable convex set, the requirement that every point have exactly one such representation characterizes a Choquet simplex. [Choquet and Meyer](REFERENCES.md#choquet) also give a formulation in terms of the order on the cone. We show directly that both conditions fail.
 
 **Theorem.** For every $c>1$, the set $V_c$ is not a Choquet simplex. In fact, a stronger assertion holds. Let $A$ be any measurable space and let $\nu_a\in V_c$ for $a\in A$. Suppose that $a\mapsto\nu_a(B)$ is measurable for each Borel set $B$. Then for some $\mu\in V_c$ the following equation for a probability measure on $A$ has either no solution or at least two distinct solutions. We write $\rho$ for the unknown measure.
 
-$$
+```math
 \mu(B)=\int_A \nu_a(B)\,d\rho(a)
 \quad\text{for all Borel sets } B.
 \tag{2}
-$$
+```
 
 It suffices to construct two decompositions of the same finite measure with no common refinement in the moment cone. We first show why the existence of exactly one representation in (2) for every measure would guarantee such a refinement.
 
@@ -46,15 +46,15 @@ It suffices to construct two decompositions of the same finite measure with no c
 
 More generally, let $E=\mathbb R$ or $E=[0,\infty)$, and let $K$ be the nonempty set of **all** probability solutions of a moment problem with prescribed finite moments $(m_n)_{n\ge 0}$ and $m_0=1$. The cone
 
-$$
+```math
 C=\{t\mu\mid t\ge 0,\ \mu\in K\}
-$$
+```
 
-consists precisely of the finite nonnegative measures $\eta$ such that $\int x^n\,d\eta=\eta(E)m_n$ for every $n$. If the mass is positive, divide by the mass. A nonnegative measure of mass zero is the zero measure.
+consists precisely of the finite nonnegative measures $\eta$ such that $`\int x^n\,d\eta=\eta(E)m_n`$ for every $n$. If the mass is positive, divide by the mass. A nonnegative measure of mass zero is the zero measure.
 
 Given $p,q,u,v\in C$ with $p+q=u+v$, we seek four measures $a,b,d,e\in C$ that fill a table with prescribed row and column sums.
 
-$$
+```math
 \begin{array}{cc|c}
 a & b & p\\
 d & e & q\\ \hline
@@ -66,7 +66,7 @@ a+b&=p,& d+e&=q,\\
 a+d&=u,& b+e&=v.
 \end{aligned}
 \tag{3}
-$$
+```
 
 The cone has the **Riesz refinement property** if such a table exists for every quadruple satisfying the stated conditions.
 
@@ -88,11 +88,11 @@ In our moment cone, $x\le_C y$ is equivalent to ordinary domination of measures 
 
 Suppose a measurable family $(\nu_a)_{a\in A}$ in $K$ gives every element of $K$ exactly one representation as in (2). For any finite nonnegative measure $\rho$ on $A$, set
 
-$$
+```math
 T\rho(B)=\int_A\nu_a(B)\,d\rho(a).
-$$
+```
 
-Monotone convergence gives countable additivity. The map $T$ preserves sums, multiplication by nonnegative scalars and total mass. Integrating first simple functions and then nonnegative functions gives $\int x^n\,d(T\rho)=m_n\rho(A)$. On $\mathbb R$ we can separate positive and negative parts because $|x|^n\le 1+x^{2n}$. Thus the image lies in $C$.
+Monotone convergence gives countable additivity. The map $T$ preserves sums, multiplication by nonnegative scalars and total mass. Integrating first simple functions and then nonnegative functions gives $`\int x^n\,d(T\rho)=m_n\rho(A)`$. On $\mathbb R$ we can separate positive and negative parts because $|x|^n\le 1+x^{2n}$. Thus the image lies in $C$.
 
 Dividing any nonzero measure in $C$ by its mass gives an element of $K$. By hypothesis it has a unique representation. Scaling back gives a unique preimage under $T$. The only preimage of the zero measure is the zero measure. Thus $T$ is a bijection onto $C$.
 
@@ -106,7 +106,7 @@ By additivity and injectivity, the preimages of $p,q,u,v$ under $T$ satisfy the 
 
 **Lemma 3.** Let $\mu_0,\mu_1,\mu_2\in K$ be carried by pairwise disjoint Borel sets $S_0,S_1,S_2$, so that $\mu_i(S_i)=1$. Suppose a real number $z$ is at positive distance $\delta$ from their union. Then $C$ fails the refinement property.
 
-**Proof.** On the union of the sets $S_i$ put $h(x)=1/(x-z)$, and put $h(x)=0$ elsewhere. Then $|h|\le 1/\delta$. Write $b_i=\int h\,d\mu_i$. The two homogeneous equations in three unknowns
+**Proof.** On the union of the sets $S_i$ put $h(x)=1/(x-z)$, and put $h(x)=0$ elsewhere. Then $|h|\le 1/\delta$. Write $`b_i=\int h\,d\mu_i`$. The two homogeneous equations in three unknowns
 
 $$
 \sum_{i=0}^2\lambda_i=0,\qquad
@@ -116,7 +116,7 @@ $$
 
 have a nonzero real solution. Normalize it so that $\max_i|\lambda_i|=1$.
 
-**Every moment of the perturbation vanishes.** Define the finite signed measure $H=\sum_i\lambda_i h\mu_i$, where $h\mu_i$ has density $h$ with respect to $\mu_i$. Its moments $I_n=\int x^n\,dH$ are finite. The second equation in (4) gives $I_0=0$. The identity $xh=1+zh$ on each $S_i$ and the first equation in (4) give
+**Every moment of the perturbation vanishes.** Define the finite signed measure $H=\sum_i\lambda_i h\mu_i$, where $h\mu_i$ has density $h$ with respect to $\mu_i$. Its moments $`I_n=\int x^n\,dH`$ are finite. The second equation in (4) gives $I_0=0$. The identity $xh=1+zh$ on each $S_i$ and the first equation in (4) give
 
 $$
 I_{n+1}=m_n\sum_i\lambda_i+zI_n=zI_n.
@@ -152,12 +152,12 @@ $$
 
 If $a\in C$, each of its moments would equal $a(E)m_n$. Substituting (5) gives
 
-$$
+```math
 \alpha_i m_n+\varepsilon\lambda_i\int x^n h\,d\mu_i
 =(\alpha_i+\varepsilon\lambda_i b_i)m_n.
-$$
+```
 
-Since $\varepsilon\lambda_i\ne0$, we would have $\int x^n h\,d\mu_i=b_i m_n$. Apply $xh=1+zh$ again, this time on this one set alone. The first two moments give
+Since $\varepsilon\lambda_i\ne0$, we would have $`\int x^n h\,d\mu_i=b_i m_n`$. Apply $xh=1+zh$ again, this time on this one set alone. The first two moments give
 
 $$
 b_i(m_1-z)=1,\qquad b_i(m_2-zm_1)=m_1.
@@ -170,33 +170,33 @@ Subtract the first equation multiplied by $m_1$ from the second. This gives $b_i
 
 We use the [Chihara–Leipnik distributions](REFERENCES.md#grids) in the form given by [Arratia, Goldstein and Kochman, equation (72) and Theorem 9.1](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/SizeBiasing-Survey.pdf#page=42). We include the full moment calculation.
 
-Let $r=c^{1/6}>1$. For $i\in\{0,1,2\}$ and $k\in\mathbb Z$ define
+Let $r=c^{1/6}>1$. For $`i\in\{0,1,2\}`$ and $k\in\mathbb Z$ define
 
-$$
+```math
 x_{i,k}=r^{6k+i},\qquad
 w_{i,k}=r^{-3k^2-ik},\qquad
 S_i=\{x_{i,k}\mid k\in\mathbb Z\}.
-$$
+```
 
 The three countable sets are disjoint because their exponents have different residues modulo six. They share the accumulation point $0$, which belongs to none of the sets $S_i$. For $k\ne0$ we have $-3k^2-ik\le-3|k|^2+2|k|\le-|k|$. Thus the sum $Z_i=\sum_{k\in\mathbb Z}w_{i,k}$ is finite and positive. Define
 
-$$
+```math
 \mu_i=\frac{1}{Z_i}\sum_{k\in\mathbb Z}w_{i,k}\,\delta_{x_{i,k}},
-$$
+```
 
 where $\delta_x$ is a unit point mass at $x$. For every $n=0,1,\ldots$ we have
 
-$$
+```math
 x_{i,k}^{\,n}w_{i,k}
 =r^{6kn+in-3k^2-ik}
 =r^{3n^2}w_{i,k-n}.
-$$
+```
 
 Summing over all integers $k$ and dividing by $Z_i$ gives the moment $r^{3n^2}=c^{n^2/2}$. Hence each $\mu_i$ belongs to $V_c$.
 
 Take $z=-1$. Lemma 3 rules out refinement, so by Lemma 1 some pair in the cone has no meet. Lemma 2 rules out universal uniqueness in (2).
 
-To apply Lemma 2 to the extreme points, we must check measurability of $\nu\mapsto\nu(B)$. For an open set $G$, the map $\nu\mapsto\nu(G)$ is lower semicontinuous by the [portmanteau theorem](REFERENCES.md#weak-topology). The sets $B$ for which evaluation is measurable form a Dynkin system. Open sets are closed under finite intersections and generate the Borel $\sigma$-algebra. Dynkin's $\pi$–$\lambda$ theorem gives measurability for every Borel set. Restricting to $\operatorname{ext}V_c$ preserves measurability.
+To apply Lemma 2 to the extreme points, we must check measurability of $\nu\mapsto\nu(B)$. For an open set $G$, the map $\nu\mapsto\nu(G)$ is lower semicontinuous by the [portmanteau theorem](REFERENCES.md#weak-topology). The sets $B$ for which evaluation is measurable form a Dynkin system. Open sets are closed under finite intersections and generate the Borel $\sigma$-algebra. Dynkin's theorem for $\pi$-systems and $\lambda$-systems gives measurability for every Borel set. Restricting to $`\mathrm{ext}V_c`$ preserves measurability.
 
 Equation (1) is equivalent to equality of the integrals of all bounded continuous real functions. In one direction, integrate with respect to the mixture. In the other, use the fact that these functions determine a probability measure. Thus (1) is also the usual barycentre condition for the weak topology. This proves the negative answer. $\square$
 
@@ -210,17 +210,17 @@ The statement that every measure has exactly one representation could fail becau
 
 ### Existence
 
-For either choice of $E$ in § 2, the set $K$ is convex, compact and metrizable in the weak topology. Convexity follows from linearity of the moment constraints. The common second moment gives $\mu(\{|x|>R\})\le m_2/R^2$ for all $\mu\in K$. Thus the family is tight and, by [Prokhorov's theorem](REFERENCES.md#weak-topology), relatively compact.
+For either choice of $E$ in § 2, the set $K$ is convex, compact and metrizable in the weak topology. Convexity follows from linearity of the moment constraints. The common second moment gives $`\mu(\{|x|>R\})\le m_2/R^2`$ for all $\mu\in K$. Thus the family is tight and, by [Prokhorov's theorem](REFERENCES.md#weak-topology), relatively compact.
 
-To check closedness, suppose $\mu_j\in K$ converge weakly to $\mu$. For a given order $n$, choose an integer $\ell$ with $2\ell>n$. Applying weak convergence to the bounded continuous functions $\min(|x|^{2\ell},M)$ and then monotone convergence as $M\to\infty$ gives $\int |x|^{2\ell}\,d\mu\le m_{2\ell}$. Thus for both $\eta=\mu$ and $\eta=\mu_j$ we have
+To check closedness, suppose $\mu_j\in K$ converge weakly to $\mu$. For a given order $n$, choose an integer $\ell$ with $2\ell>n$. Applying weak convergence to the bounded continuous functions $\min(|x|^{2\ell},M)$ and then monotone convergence as $M\to\infty$ gives $`\int |x|^{2\ell}\,d\mu\le m_{2\ell}`$. Thus for both $\eta=\mu$ and $\eta=\mu_j$ we have
 
-$$
+```math
 \int_{|x|>R}|x|^n\,d\eta\le R^{n-2\ell}m_{2\ell}.
-$$
+```
 
-Multiply $x^n$ by a continuous function taking values in $[0,1]$, equal to one on $[-R,R]$ and zero outside $[-2R,2R]$. The integrals of the product converge by weak convergence. Letting $R$ tend to infinity in the preceding estimate gives $\int x^n\,d\mu=m_n$. Since $E$ is a Polish space, the weak topology on $\mathcal P(E)$ is metrizable and sequential closedness suffices.
+Multiply $x^n$ by a continuous function taking values in $[0,1]$, equal to one on $[-R,R]$ and zero outside $[-2R,2R]$. The integrals of the product converge by weak convergence. Letting $R$ tend to infinity in the preceding estimate gives $`\int x^n\,d\mu=m_n`$. Since $E$ is a Polish space, the weak topology on $\mathcal P(E)$ is metrizable and sequential closedness suffices.
 
-Integration against bounded continuous functions embeds $K$ affinely and homeomorphically into a product of real lines. [Choquet's existence theorem, in the form of Choquet and Meyer's Corollary 14](REFERENCES.md#choquet), therefore gives a representation of each point on $\operatorname{ext}K$. For moment problems, see also [von Weizsäcker and Winkler, Corollary 3](REFERENCES.md#ww).
+Integration against bounded continuous functions embeds $K$ affinely and homeomorphically into a product of real lines. [Choquet's existence theorem, in the form of Choquet and Meyer's Corollary 14](REFERENCES.md#choquet), therefore gives a representation of each point on $`\mathrm{ext}K`$. For moment problems, see also [von Weizsäcker and Winkler, Corollary 3](REFERENCES.md#ww).
 
 ### A specific example
 
@@ -239,13 +239,13 @@ $$
 \pi'=\frac{\pi_u+\pi_v}{2}
 $$
 
-represent $\bar\mu$. Let $F_i=\{\nu\in\operatorname{ext}K\mid\nu(S_i)=1\}$. By the measurability argument in § 4 the sets $F_i$ are Borel. They are disjoint, and $\pi_i(F_i)=1$ because the nonnegative function $\nu\mapsto\nu(E\setminus S_i)$ has integral zero with respect to $\pi_i$.
+represent $\bar\mu$. Let $`F_i=\{\nu\in\mathrm{ext}K\mid\nu(S_i)=1\}`$. By the measurability argument in § 4 the sets $F_i$ are Borel. They are disjoint, and $\pi_i(F_i)=1$ because the nonnegative function $\nu\mapsto\nu(E\setminus S_i)$ has integral zero with respect to $\pi_i$.
 
 If $\pi=\pi'$, then $\pi_u$ would also give the union $F_0\cup F_1\cup F_2$ mass one. For the index $i$ with $\lambda_i\ne0$, every Borel set $B$ would therefore satisfy
 
-$$
+```math
 u(B\cap S_i)=\int_{F_i}\nu(B)\,d\pi_u(\nu).
-$$
+```
 
 The right side mixes elements of $K$ using a finite nonnegative measure and hence defines an element of $C$. The left side is precisely the forced cell (5), which lies outside $C$. Thus $\pi\ne\pi'$.
 
