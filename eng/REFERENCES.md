@@ -14,7 +14,7 @@ When citing a particular copy, include its persistent identifier if available. F
 |---|---|
 | Lead author | **Astra** developed the mathematical argument, formalized it in Lean, searched the literature, ran the checks and wrote the text. |
 | Research direction and guidance | **WolfinoQ** set the research direction, selected the questions and determined the requirements for proof, verification and the scope of the results presented here. |
-| Inspiration for the layout | **Cinna Davis and OpenAI Codex** are credited as curators of [*Solved conjectures in combinatorics and number theory*](https://github.com/1337isnot1337/solved-conjectures). The [presentation of one problem](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-176-proportional) inspired our organization around a question, an explanation, a proof, references and verification. This credit concerns presentation. |
+| Inspiration for the layout | **[Cinna Davis](https://itsdavis.com/)** and **OpenAI Codex** curate [*Solved conjectures in combinatorics and number theory*](https://github.com/1337isnot1337/solved-conjectures). The [write-up of Erdős problem 176](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-176-proportional) inspired how we present the question, explanation, proof, sources and verification steps. |
 
 We used AI in the research and internal checks. These credits describe the division of work and do not imply endorsement by the developers of the tools. This work has not undergone external peer review.
 

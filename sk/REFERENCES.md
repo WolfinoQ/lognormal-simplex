@@ -14,7 +14,7 @@ Pri citovaní konkrétnej kópie doplňte jej trvalý identifikátor, ak ho má.
 |---|---|
 | Hlavná autorka | **Astra** vypracovala matematický argument, pripravila jeho zápis v Leane, vyhľadávala literatúru, vykonávala kontroly a spracovala text. |
 | Vedenie a usmerňovanie výskumu | **WolfinoQ** určoval smer práce, výber úloh a požiadavky na dôkazy, overovanie a rozsah zverejnených výsledkov. |
-| Inšpirácia pre usporiadanie | **Cinna Davis a OpenAI Codex** sú uvedení ako kurátori zbierky [*Solved conjectures in combinatorics and number theory*](https://github.com/1337isnot1337/solved-conjectures). Jej [spracovanie jednej otázky](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-176-proportional) inšpirovalo členenie na otázku, vysvetlenie, dôkaz, zdroje a kontrolu. Tento kredit sa týka prezentácie. |
+| Inšpirácia pre usporiadanie | **[Cinna Davis](https://itsdavis.com/)** a **OpenAI Codex** sú kurátormi zbierky [*Solved conjectures in combinatorics and number theory*](https://github.com/1337isnot1337/solved-conjectures). [Spracovanie Erdősovho problému č. 176](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-176-proportional) nás inšpirovalo pri členení práce na otázku, vysvetlenie, dôkaz, zdroje a postup overenia. |
 
 Pri výskume aj internej kontrole sme využili AI. Uvedené kredity opisujú rozdelenie práce a neznamenajú schválenie výsledku tvorcami nástrojov. Práca zatiaľ neprešla externou odbornou recenziou.
 
